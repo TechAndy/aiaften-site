@@ -86,6 +86,11 @@ body.is-deck .arrival { display: none; }
   margin: 0 auto;
 }
 
+.arrival .logo-wide {
+  height: min(52vh, 560px);
+  max-width: min(94vw, 1040px);
+}
+
 .panel-card .logo-wide { height: min(40vh, 440px); max-width: min(860px, 88vw); }
 
 .welcome {
@@ -106,9 +111,9 @@ body.is-deck .arrival { display: none; }
 }
 
 .sponsor-heading {
-  margin: 3.2vh 0 0;
+  margin: 2.2vh 0 0;
   color: var(--gold);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -135,7 +140,7 @@ body.is-deck .arrival { display: none; }
 
 .sponsor-logo {
   display: block;
-  height: 78px;
+  height: 40px;
   width: auto;
   max-width: 100%;
   margin: 0 auto;
@@ -143,7 +148,7 @@ body.is-deck .arrival { display: none; }
   filter: brightness(0) invert(1);
 }
 
-.sponsor-logo-tall { height: 148px; }
+.sponsor-logo-tall { height: 74px; }
 
 .meet {
   display: grid;
@@ -428,7 +433,9 @@ body:not(.is-deck) .nav-hit { display: none; }
 
 @media (max-width: 900px) {
   .partners, .poll, .meet, .result-grid { grid-template-columns: 1fr; }
-  .sponsor-logo { height: 64px; }
+  .sponsor-logo { height: 32px; }
+  .sponsor-logo-tall { height: 58px; }
+  .arrival .logo-wide { height: min(46vh, 420px); }
   .slide { padding: 108px 20px 96px; }
   body.has-corner .slide { padding-top: 128px; }
   .corner img { height: 104px; }
