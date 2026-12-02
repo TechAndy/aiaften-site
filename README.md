@@ -48,7 +48,7 @@ Presentatørlenke, med nøkkel så avstemningen følger sliden og kan nullstille
 
 Nøkkelen ligger i `assets/poll-config.js` som `key`. E-postfeltet på telefonen vises bare når `epostUrl` i samme fil er satt. Slik du publiserer regnearket står i `backend/apps-script/README.md`.
 
-Pil høyre starter fra velkomstskjermen. `N` er notater, `O` er slideoversikt, `R` nullstiller stemmer.
+Pil høyre starter fra velkomstskjermen. `F` veksler fullskjerm, også på velkomstskjermen. `H` hopper til velkomstskjermen. `N` er notater, `O` er slideoversikt, `R` nullstiller stemmer.
 
 ## Publisering
 
