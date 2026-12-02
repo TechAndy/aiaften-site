@@ -4,20 +4,31 @@
 
   var SLIDES = [
     {
+      id: "bli-kjent",
+      kind: "meet",
+      title: "Hvorfor AI:Aften?",
+      bullets: [
+        "En møteplass i Tønsberg for alle som vil forstå og bruke AI i praksis",
+        "AI endrer seg hver måned – det er lettere å henge med sammen",
+        "Hvert kvartal: siste nytt, en gjestespesialist og tid til å bli kjent"
+      ],
+      subline: "Første AI:Aften noensinne – scan og fortell oss hvem du er",
+      notes: "Be dem skanne. Det er anonymt. Ærlig svar, ikke det du vil at sjefen skal tro. Tre korte spørsmål, så viser neste slide svarene."
+    },
+    {
+      id: "svar",
+      kind: "results",
+      title: "Hvem er i salen?",
+      polls: ["k3a", "k2b", "k3c"],
+      notes: "Les høyt fordelingen og ikke døm."
+    },
+    {
       id: "tittel",
       kind: "title",
       title: "Månedens AI-nytt",
       date: "1. november – 2. desember 2026",
       note: "Kilder på hver slide.",
-      notes: "Nå tar vi det som har skjedd den siste måneden. Jeg har plukket ut det som betyr noe for dere, uansett om dere jobber i bank, regnskap, industri eller det offentlige. Først vil jeg se hvem dere er."
-    },
-    {
-      id: "b1",
-      kind: "poll",
-      poll: "b1",
-      eyebrow: "Barometer",
-      title: "B1",
-      notes: "Ta frem telefonen og skann koden. Det er anonymt. Ærlig svar, ikke det du vil at sjefen skal tro. … Se på det. Dere som svarte E: vi tar en prat i pausen. Les høyt fordelingen og ikke døm."
+      notes: "Nå tar vi det som har skjedd den siste måneden. Jeg har plukket ut det som betyr noe for dere, uansett om dere jobber i bank, regnskap, industri eller det offentlige."
     },
     {
       id: "dots",
@@ -227,6 +238,17 @@
     if (slide.kind === "panel") {
       return '<div class="slide-inner panel-card"><img class="logo-wide" src="../ai-aften-cover.svg" alt="AI:Aften Tønsberg" width="1920" height="1080"><h2 class="panel-title">Hva kommer i 2027?</h2></div>';
     }
+    if (slide.kind === "meet") {
+      var points = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
+      return '<div class="slide-inner meet"><div><h2>' + esc(slide.title) + '</h2><ul class="bullets">' + points + '</ul><p class="subline">' + esc(slide.subline) + '</p></div><div class="qr-card"><canvas class="qr" width="360" height="360" aria-label="QR-kode til undersøkelsen"></canvas><p>aiaften.no/stem</p></div></div>';
+    }
+    if (slide.kind === "results") {
+      var blocks = slide.polls.map(function (pid) {
+        var item = question(pid);
+        return '<div><h3>' + esc(item.q) + '</h3><div class="bars" data-poll="' + esc(pid) + '"></div></div>';
+      }).join("");
+      return '<div class="slide-inner"><h2>' + esc(slide.title) + '</h2><div class="result-grid">' + blocks + '</div><p class="hint" data-poll-hint></p></div>';
+    }
     if (slide.kind === "poll") {
       var q = question(slide.poll);
       return '<div class="slide-inner"><p class="eyebrow">' + esc(slide.eyebrow) + '</p><h2>' + esc(q.q) + '</h2><div class="poll"><div class="qr-card"><canvas class="qr" width="320" height="320" aria-label="QR-kode til avstemning"></canvas><p>aiaften.no/stem</p></div><div class="bars" data-poll="' + esc(slide.poll) + '"></div></div><p class="hint" data-poll-hint></p></div>';
@@ -273,9 +295,17 @@
   overviewEl.appendChild(overviewList);
 
   function paintQr() {
-    var canvas = document.querySelector(".slide.is-on canvas.qr");
+    var slide = document.querySelector(".slide.is-on");
+    var canvas = slide && slide.querySelector("canvas.qr");
     if (!canvas) return;
-    poll.paintQr(canvas, "https://aiaften.no/stem", 320);
+    var id = slide.getAttribute("data-poll");
+    var epoch = poll.getState().resetAt || 0;
+    var url = "https://aiaften.no/stem";
+    if (id) url += "?q=" + id;
+    if (epoch) url += (id ? "&" : "?") + "r=" + epoch;
+    if (canvas.getAttribute("data-url") === url) return;
+    canvas.setAttribute("data-url", url);
+    poll.paintQr(canvas, url, 480);
   }
 
   function renderBars(pid) {
@@ -345,7 +375,8 @@
     counter.textContent = String(index + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
     if (started) history.replaceState(null, "", "#" + String(index + 1));
     paintQr();
-    if (current.poll) renderBars(current.poll);
+    if (current.kind === "results") current.polls.forEach(renderBars);
+    else if (current.poll) renderBars(current.poll);
     var hint = document.querySelector(".slide.is-on [data-poll-hint]");
     if (hint) hint.textContent = statusText(poll.getState());
     syncActive(current);
@@ -458,8 +489,10 @@
   poll.subscribe(function (state) {
     counts = state.counts || {};
     var current = SLIDES[index];
-    if (started && current && current.poll) {
-      renderBars(current.poll);
+    if (started && current && (current.poll || current.kind === "results")) {
+      if (current.kind === "results") current.polls.forEach(renderBars);
+      else renderBars(current.poll);
+      paintQr();
       var hint = document.querySelector(".slide.is-on [data-poll-hint]");
       if (hint) hint.textContent = statusText(state);
     }

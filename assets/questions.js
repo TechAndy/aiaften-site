@@ -1,14 +1,40 @@
-/* Barometer B1–B6. Teksten er den som står i segmentet, uten tillegg. */
+/* Åpningsspørsmål k3a, k2b, k3c. k3c er nytt, så eldre teststemmer på k2c ikke teller. */
+window.AIAFTEN_SURVEY = ["k3a", "k2b", "k3c"];
 window.AIAFTEN_QUESTIONS = [
   {
-    id: "b1",
-    q: "Ærlig talt: hvor mye bruker du AI på jobb?",
+    id: "k3a",
+    q: "Hvor er du med AI i dag?",
     options: [
-      { id: "A", label: "Har ikke begynt" },
-      { id: "B", label: "Prøver av og til" },
-      { id: "C", label: "Ukentlig" },
-      { id: "D", label: "Daglig" },
-      { id: "E", label: "AI gjør en god del av jobben min" }
+      { id: "A", label: "Ikke startet ennå" },
+      { id: "B", label: "Tester litt" },
+      { id: "C", label: "Bruker det noen ganger i uka" },
+      { id: "D", label: "Bruker det daglig" },
+      { id: "E", label: "Kunne ikke klart meg uten" }
+    ]
+  },
+  {
+    id: "k2b",
+    q: "Hvilken AI-modell bruker du mest i hverdagen?",
+    options: [
+      { id: "A", label: "ChatGPT" },
+      { id: "B", label: "Copilot" },
+      { id: "C", label: "Gemini" },
+      { id: "D", label: "Claude" },
+      { id: "E", label: "Grok" },
+      { id: "F", label: "Muse" },
+      { id: "G", label: "Open source-modeller" },
+      { id: "H", label: "Ingen ennå" }
+    ]
+  },
+  {
+    id: "k3c",
+    q: "Skulle du ønske du kunne mer om AI? Hva holder deg tilbake?",
+    options: [
+      { id: "A", label: "Tid" },
+      { id: "B", label: "Vet ikke hvor jeg skal begynne" },
+      { id: "C", label: "Usikker på sikkerhet og data" },
+      { id: "D", label: "Ledelsen er ikke med" },
+      { id: "E", label: "Ingenting, jeg er i gang og utforsker hver dag" }
     ]
   },
   {
