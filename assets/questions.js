@@ -1,5 +1,5 @@
-/* Åpningsspørsmål k3a, k2b, k2c. k3a er nytt, så eldre teststemmer på k2a ikke teller. */
-window.AIAFTEN_SURVEY = ["k3a", "k2b", "k2c"];
+/* Åpningsspørsmål k3a, k2b, k3c. k3c er nytt, så eldre teststemmer på k2c ikke teller. */
+window.AIAFTEN_SURVEY = ["k3a", "k2b", "k3c"];
 window.AIAFTEN_QUESTIONS = [
   {
     id: "k3a",
@@ -27,14 +27,14 @@ window.AIAFTEN_QUESTIONS = [
     ]
   },
   {
-    id: "k2c",
-    q: "Hva holder deg mest tilbake?",
+    id: "k3c",
+    q: "Skulle du ønske du kunne mer om AI? Hva holder deg tilbake?",
     options: [
       { id: "A", label: "Tid" },
       { id: "B", label: "Vet ikke hvor jeg skal begynne" },
       { id: "C", label: "Usikker på sikkerhet og data" },
       { id: "D", label: "Ledelsen er ikke med" },
-      { id: "E", label: "Ingenting, vi er i gang" }
+      { id: "E", label: "Ingenting, jeg er i gang og utforsker hver dag" }
     ]
   },
   {

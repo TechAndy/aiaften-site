@@ -177,9 +177,10 @@ body.is-deck .arrival { display: none; }
 }
 
 .result-grid h3 {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.45rem;
+  min-height: 2.6em;
   font-family: var(--sans);
-  font-size: clamp(0.95rem, 1.9vh, 1.15rem);
+  font-size: clamp(0.92rem, 1.7vh, 1.05rem);
   font-weight: 700;
   line-height: 1.25;
 }
