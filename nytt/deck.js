@@ -417,11 +417,11 @@
     }
     if (slide.kind === "chart") {
       var points = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
-      return '<div class="slide-inner chart-slide"><div><h2>' + titleHtml(slide) + '</h2><ul class="bullets">' + points + '</ul>' + foot(slide) + '</div><figure><img src="' + esc(slide.image) + '" alt="' + esc(slide.alt) + '"></figure></div>';
+      return '<div class="slide-inner chart-slide"><h2>' + titleHtml(slide) + '</h2><div><ul class="bullets">' + points + '</ul>' + foot(slide) + '</div><figure><img src="' + esc(slide.image) + '" alt="' + esc(slide.alt) + '"></figure></div>';
     }
     if (slide.kind === "video") {
       var lines = slide.lines.map(function (item) { return '<p class="story-line">' + esc(item) + '</p>'; }).join("");
-      return '<div class="slide-inner video-slide"><div class="video-copy"><h2>' + esc(slide.title) + '</h2>' + lines + foot(slide) + '</div><video src="' + esc(slide.src) + '" autoplay muted loop playsinline></video></div>';
+      return '<div class="slide-inner video-slide"><h2>' + esc(slide.title) + '</h2><div class="video-copy">' + lines + foot(slide) + '</div><video src="' + esc(slide.src) + '" autoplay muted loop playsinline></video></div>';
     }
     if (slide.kind === "timeline") {
       var days = slide.days.map(function (day) {
