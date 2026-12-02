@@ -40,7 +40,7 @@
 
   function showEmail() {
     heading.textContent = "Vil du motta presentasjonene i etterkant?";
-    lead.textContent = "Valgfritt. Hopp over hvis du ikke vil.";
+    lead.textContent = "Valgfritt. Adressen brukes til å sende presentasjonen etter kvelden.";
     options.innerHTML = "";
     var form = document.createElement("form");
     form.className = "epost";
@@ -117,21 +117,10 @@
   }
 
   function sendEmail(email) {
-    var url = epostUrl();
-    var body = JSON.stringify({
+    return jsonp(epostUrl(), {
       epost: email,
-      samtykke: true,
+      samtykke: "ja",
       kilde: "aiaften-2026-12-03"
-    });
-    return fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: body
-    }).then(function (res) {
-      if (!res.ok) throw new Error("epost");
-      return res.json().catch(function () { return { ok: true }; });
-    }).catch(function () {
-      return jsonp(url, { epost: email, samtykke: "true", kilde: "aiaften-2026-12-03" });
     });
   }
 
