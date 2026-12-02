@@ -128,6 +128,33 @@ h1 {
 
 .thanks strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 560; }
 
+.epost { display: grid; gap: 14px; margin-top: 18px; }
+.field { display: grid; gap: 6px; font-weight: 700; }
+.field input {
+  font: inherit;
+  font-size: 1.05rem;
+  min-height: 52px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(20, 33, 61, 0.25);
+}
+.consent { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; line-height: 1.4; }
+.consent input { width: 1.35rem; height: 1.35rem; margin-top: 0.15rem; flex: 0 0 auto; }
+.consent a { color: var(--navy); }
+.epost-actions { display: flex; gap: 10px; }
+.epost-actions button {
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+.epost-actions .ghost { background: transparent; color: var(--navy); }
+.form-error { margin: 0; color: #8a2a2a; font-weight: 700; }
+
 button:disabled { opacity: 0.7; cursor: default; }
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }

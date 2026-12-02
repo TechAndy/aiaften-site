@@ -5,5 +5,7 @@
    Bytt key her før kvelden hvis du vil, og bruk samme verdi i nettadressen. */
 window.AIAFTEN_POLL = {
   topic: "aiaften-tonsberg-20261203-k7m",
-  key: "kveld3des-7f3a"
+  key: "kveld3des-7f3a",
+  /* Lim inn web-app-adressen fra Apps Script her. Tom streng skjuler e-poststeget. */
+  epostUrl: ""
 };

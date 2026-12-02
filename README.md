@@ -46,7 +46,9 @@ Presentatørlenke, med nøkkel så avstemningen følger sliden og kan nullstille
 
 `https://aiaften.no/nytt/?nokkel=kveld3des-7f3a`
 
-Nøkkelen ligger i `assets/poll-config.js`. Pil høyre starter fra velkomstskjermen. `N` er notater, `O` er slideoversikt, `R` nullstiller stemmer.
+Nøkkelen ligger i `assets/poll-config.js` som `key`. E-postfeltet på telefonen vises bare når `epostUrl` i samme fil er satt. Slik du publiserer regnearket står i `backend/apps-script/README.md`.
+
+Pil høyre starter fra velkomstskjermen. `N` er notater, `O` er slideoversikt, `R` nullstiller stemmer.
 
 ## Publisering
 

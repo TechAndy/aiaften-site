@@ -1,4 +1,5 @@
-/* Barometer B1–B6. Teksten er den som står i segmentet, uten tillegg. */
+/* B1 og to korte bli-kjent-spørsmål åpner kvelden. B2–B6 står i segmentet. */
+window.AIAFTEN_SURVEY = ["b1", "rolle", "kveld"];
 window.AIAFTEN_QUESTIONS = [
   {
     id: "b1",
@@ -9,6 +10,27 @@ window.AIAFTEN_QUESTIONS = [
       { id: "C", label: "Ukentlig" },
       { id: "D", label: "Daglig" },
       { id: "E", label: "AI gjør en god del av jobben min" }
+    ]
+  },
+  {
+    id: "rolle",
+    q: "Hva jobber du med?",
+    options: [
+      { id: "A", label: "Bank og finans" },
+      { id: "B", label: "Regnskap og rådgivning" },
+      { id: "C", label: "Industri og teknologi" },
+      { id: "D", label: "Offentlig sektor" },
+      { id: "E", label: "Annet" }
+    ]
+  },
+  {
+    id: "kveld",
+    q: "Hva vil du ha med deg fra kvelden?",
+    options: [
+      { id: "A", label: "Hva som er nytt" },
+      { id: "B", label: "Noe jeg kan bruke" },
+      { id: "C", label: "Hvordan andre gjør det" },
+      { id: "D", label: "Bli kjent med folk" }
     ]
   },
   {
