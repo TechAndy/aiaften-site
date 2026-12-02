@@ -343,8 +343,7 @@
         "Test én ekte arbeidsoppgave på to modeller i morgen og sammenlign.",
         "Vit hvor dataene deres går, og om åpne modeller er et alternativ."
       ],
-      closing: "Pause til 19:45.",
-      notes: "Les de tre punktene. Pause til 19.45."
+      notes: "Les de tre punktene."
     },
     {
       id: "panel",
