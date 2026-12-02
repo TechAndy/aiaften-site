@@ -32,11 +32,12 @@
       title: "Markedet: en UTRO(lig) måned",
       bullets: [
         "Anthropic, selskapet bak Claude, gikk på børs som ANT: 83 dollar per aksje, +17 % første dag.",
-        "Nvidia: rekordomsetning, toppsjefen gikk og kom tilbake, og aksjen falt 25 % på en måned. Største dagsfall 14 %, største hopp 31 %."
+        "Største børsnotering noensinne ifølge CNBC: verdsatt til rundt 1\u00A0800 milliarder dollar etter første dag.",
+        "Nvidia: rekordomsetning, toppsjefen gikk og kom tilbake, og aksjen falt 25 % på en måned. Største dagsfall 14 %, største hopp 31 %.",
+        "Omsetningen i kvartalet: 115,8 milliarder dollar, dobbelt så mye som året før (+103 %)."
       ],
-      take: "AI-verktøyene dere bruker eies av noen få selskaper som svinger kraftig. Ikke bind dere til én leverandør.",
-      sources: "Kilde: anthropic.com · Nasdaq · Yahoo Finance · investor.nvidia.com",
-      notes: "Gå raskt. Dette er kurs og omsetning, ikke et kjøpsråd. Spøken er UTRO(lig): måneden gikk opp og ned. Kilder, med dato bare her: anthropic.com 18.–20. november, Nasdaq 19. november, Yahoo Finance hentet 2. desember, investor.nvidia.com 12., 17. og 23. november."
+      sources: "Kilde: anthropic.com · Nasdaq · CNBC · Yahoo Finance · investor.nvidia.com",
+      notes: "1 800 milliarder er CNBCs anslag for utvannet markedsverdi, ikke regnet av oss. CNBC 19. november. Nvidia-kvartalet er deres eget resultat 17. november: 115,8 milliarder dollar, +103 %."
     },
     {
       id: "openrouter",
@@ -47,11 +48,11 @@
       bullets: [
         "På OpenRouter gikk 51,5 % av pengene til Google mot 48,5 % til Anthropic.",
         "Grafen klatrer for hver Gemini-lansering. Neon var den som tippet den.",
+        "I oktober lå Google på 20–33 %. Uka før hadde Google også passert OpenAI i forbruk.",
         "Men det var én dag, i en amerikansk helligdagshelg. Målt i tokens er Claude Opus fortsatt mest brukt av toppmodellene."
       ],
-      take: "Én eller to gode modeller kan snu markedet på uker.",
       sources: "Kilde: OpenRouter (x.com/OpenRouterAI) · openrouter.ai/rankings",
-      notes: "OpenRouter viser penger brukt, ikke hvor mange som bruker modellene, og bare denne ene kanalen. Første gang i år Google ligger foran Claude der. Grafen er én dag, i en amerikansk helligdagshelg. Målt i tokens er Claude Opus fortsatt mest brukt av toppmodellene."
+      notes: "OpenRouter måler penger, ikke tokens. Det er første gang i år, og bare én kanal. 20–33 % i oktober er lest av grafen. At Google passerte OpenAI uka før, er OpenRouters egen melding 23. november."
     },
     {
       id: "tok-over",
@@ -87,9 +88,12 @@
         { label: "Dag 10", items: [{ vendor: "google", name: "Gemini 4 Neon" }] }
       ],
       under: "Hele måneden: rundt 15 nye modeller fra de tre, når bilde-, tale- og videomodeller regnes med.",
-      take: "Ingen har ledelsen lenge. Velg verktøy der du kan bytte modell.",
+      bullets: [
+        "Gemini Decision 1 skriver ikke tekst. Den svarer på opptil 1\u00A0000 ja/nei-spørsmål om ett dokument i ett kall, på under et kvarter sekund.",
+        "Hydrogen gikk rett inn i Google Søk for alle brukere."
+      ],
       sources: "Kilde: blog.google · anthropic.com · openai.com",
-      notes: "Åtte språkmodeller på ti dager. Ingen kalenderdato på skjermen. Mythos er merket kun for godkjente. Rundt 15 når bilde, tale og video regnes med. Kilder: blog.google, anthropic.com, openai.com."
+      notes: "Decision 1: opptil 1 000 spørsmål på 150–250 millisekunder, Google 11. november. Hydrogen i Søk for alle, Google 12. november."
     },
     {
       id: "carbon-fable",
@@ -98,11 +102,12 @@
       bullets: [
         "Fable 5.2 er smartest: 65 mot 60 i uavhengig test.",
         "Carbon koster halvparten per token (4/20 mot 8/40 dollar), men bruker flere tokens. Per oppgave: 7,76 mot 9,08 dollar.",
-        "Fable vinner på koding og kunnskap. Carbon vinner på automatisering og forstår også tale og video."
+        "Fable vinner på koding og kunnskap. Carbon vinner på automatisering og forstår også tale og video.",
+        "Fable er raskere: 108 mot 58 tokens i sekundet, og 15 mot 36 minutter per testoppgave.",
+        "Google doblet Carbon-prisen da introprisen gikk ut: fra 2/10 til 4/20 dollar."
       ],
-      take: "Sammenlign pris per oppgave, ikke pris per token.",
-      sources: "Kilde: artificialanalysis.ai · blog.google · anthropic.com",
-      notes: "65 mot 60 er en uavhengig test. En del av de andre sammenligningene bygger på leverandørenes egne tall. Se på pris per oppgave, 7,76 mot 9,08 dollar, ikke tokenprisen alene."
+      sources: "Kilde: artificialanalysis.ai · blog.google · ai.google.dev · anthropic.com",
+      notes: "Fart og tid er målinger som varierer fra dag til dag. Fable og Carbon er begge målt på high. Tallene er hentet 2. desember. Prisdoblingen fra 2/10 til 4/20 er Googles egen endring da introprisen gikk ut."
     },
     {
       id: "video",
@@ -111,11 +116,12 @@
       src: "../assets/media/teddyaisi-astra-vs-neon-barokkbibliotek.mp4",
       lines: [
         "Én beskrivelse, ren kode, ingen 3D-program. Øverst GPT-6.2 Astra, nederst Gemini 4 Neon.",
-        "Astra: 1 t 5 min og 9,44 dollar. Neon: 1 t 19 min og 10,85 dollar (forfatterens egne tall)."
+        "Astra: 1 t 5 min og 9,44 dollar. Neon: 1 t 19 min og 10,85 dollar (forfatterens egne tall).",
+        "Prompten: en 20 sekunders vandring gjennom et barokkbibliotek, skrevet i Three.js. Det er vanlig nettside-kode.",
+        "OpenAI fremhever selv 3D og spill som noe GPT-6.2 Astra har blitt bedre på."
       ],
-      take: "Modellene lager nå ting du kan se og bruke, ikke bare tekst.",
       sources: "Video: @teddyaisi på X",
-      notes: "Videoen er 20 sekunder, uten lyd, og looper. Øverst Astra, nederst Neon. Tiden og dollartallene er forfatterens egne, ikke en uavhengig måling."
+      notes: "Tid og kostnad i videoen er forfatterens egne tall. Prompten står i posten 22. november. At Astra er blitt bedre på 3D og spill, er OpenAIs egen omtale 17. november."
     },
     {
       id: "ergo",
@@ -124,11 +130,12 @@
       bullets: [
         "1,1 billioner parametere, men bruker bare 55 milliarder om gangen. Det gjør den rask og billig å kjøre.",
         "Gratis å laste ned og bruke kommersielt under Amazons egen lisens. Kan kjøres på egne maskiner, så dataene ikke forlater huset.",
-        "På kode slår den fjorårets toppmodeller, men ligger bak dagens (Amazons egne tester)."
+        "På kode slår den fjorårets toppmodeller, men ligger bak dagens (Amazons egne tester).",
+        "Leies den hos Amazon, koster den 1/3 dollar per million tokens: en åttendedel av Fable 5.2 på input.",
+        "Leser 1 million tokens om gangen, og virker rett inn i kodeverktøy som Claude Code og Codex."
       ],
-      take: "«Åpne vekter» betyr at du får modellen, ikke oppskriften. Les lisensen.",
       sources: "Kilde: aboutamazon.com · VentureBeat",
-      notes: "Kodetesten er Amazons egen: slår fjorårets toppmodeller, ligger bak dagens. Åpne vekter betyr at du får modellen, ikke oppskriften. Les lisensen. Kilder: aboutamazon.com og VentureBeat."
+      notes: "Kodetestene er Amazons egne. «En åttendedel» er regnet her: 1 dollar mot 8 dollar per million input-tokens. Pris, kontekst og kodeverktøy er fra Amazon 1. desember."
     },
     {
       id: "opus-hydrogen",
@@ -137,11 +144,12 @@
       bullets: [
         "Opus 5.5 er smartest: 59 mot 54, best på koding og lange oppgaver.",
         "Hydrogen på høyeste nivå slår Opus på vanlig nivå (54 mot 52), og koster mindre per oppgave (3,16 mot 3,46 dollar).",
-        "Rettferdige par: Opus mot Carbon er dødt løp (59 mot 60, samme pris). Sonnet 5.5 mot Hydrogen er nesten likt (55 mot 54), men Hydrogen koster en tredjedel per oppgave."
+        "Rettferdige par: Opus mot Carbon er dødt løp (59 mot 60, samme pris). Sonnet 5.5 mot Hydrogen er nesten likt (55 mot 54), men Hydrogen koster en tredjedel per oppgave.",
+        "Hydrogen skriver rundt 50 % raskere: 162 mot 115 tokens i sekundet. Den tar også inn tale og video, Opus bare tekst og bilde.",
+        "Google: Hydrogen finner på fem ganger sjeldnere enn forgjengeren."
       ],
-      take: "Start med hverdagsmodellen. Gå opp en klasse bare når den ikke holder.",
-      sources: "Kilde: artificialanalysis.ai",
-      notes: "Indekstallene er fra en uavhengig test. Noen av de andre sammenligningene kan bygge på leverandørenes egne tall. Start med hverdagsmodellen."
+      sources: "Kilde: artificialanalysis.ai · blog.google",
+      notes: "Fart og tid varierer fra dag til dag. Hydrogen er målt på xhigh, Opus på max. «Fem ganger sjeldnere» er Googles eget internt målte tall, mot Gemini 3.8 Flash."
     },
     {
       id: "oppgave",
@@ -150,11 +158,12 @@
       bullets: [
         "Oppgave: les 35–40 sider og skriv et sammendrag.",
         "Toppmodell ca. 60 cent. Mellomklasse ca. 15 cent. Minste modell under 1 cent.",
-        "Nesten 100 ganger forskjell for samme jobb."
+        "Nesten 100 ganger forskjell for samme jobb.",
+        "Tenking koster: modellenes «tenketokens» faktureres som output, den dyreste delen.",
+        "Prisfallet er størst nederst: Claude Haiku 5.5 koster en tidel av forgjengeren."
       ],
-      take: "Velg modell etter oppgave, ikke etter merke. Toppmodell til kontrakter og strategi, mellomklasse til e-post og rapporter, den minste til sortering.",
-      sources: "Kilde: regnet ut fra offisielle listepriser",
-      notes: "Samme oppgave for alle tre: les 35–40 sider og skriv et sammendrag. Tallene er regnet ut fra offisielle listepriser. Nesten 100 ganger mellom topp og minst."
+      sources: "Kilde: regnet ut fra offisielle listepriser · ai.google.dev · platform.claude.com",
+      notes: "Kostnadstallene er listepris uten caching og uten tenketokens. Reell pris kan bli høyere. Haiku 5.5 er 0,10/0,50 dollar mot 1/5 for forgjengeren, hentet 2. desember."
     },
     {
       id: "norge",
@@ -162,11 +171,12 @@
       title: "Norge og din hverdag",
       bullets: [
         "Bare 5 % av norske virksomheter sier AI er fullt tatt i bruk (BearingPoint, 40 toppledere).",
-        "Dots er nå med i ChatGPT Plus i Norge: en assistent med egen datamaskin i skyen som kan jobbe i e-post og kalender. Viktige handlinger må du godkjenne."
+        "Globalt er tallet 11 %. Blant dem som har tatt AI i bruk, melder 57 % både høyere inntekter og lavere kostnader.",
+        "Dots er nå med i ChatGPT Plus i Norge: en assistent med egen datamaskin i skyen som kan jobbe i e-post og kalender. Viktige handlinger må du godkjenne.",
+        "Før krevde det typisk Pro fra 100 dollar i måneden. Nå er det med i Plus til 20 dollar."
       ],
-      take: "Verktøyene er klare før organisasjonene er det. Forspranget ligger i å begynne.",
       sources: "Kilde: BearingPoint · openai.com",
-      notes: "5 prosent er BearingPoint, 40 toppledere. Dots er med i ChatGPT Plus i Norge. Viktige handlinger må godkjennes. Ikke lov at alle i salen har det i kveld."
+      notes: "BearingPoint er basert på 40 norske toppledere, et lite utvalg. 11 % og 57 % er fra samme undersøkelse, 17. november. Plus til 20 dollar og Pro fra 100 dollar er OpenAI 2. desember."
     },
     {
       id: "tre-ting",
@@ -290,7 +300,9 @@
         }).join("");
         return '<div class="tl-day' + (marks ? "" : " is-empty") + '"><p class="tl-when">' + esc(day.label) + '</p>' + marks + '</div>';
       }).join("");
-      return '<div class="slide-inner"><h2>' + esc(slide.title) + '</h2><ul class="tl-legend"><li class="v-anthropic">Anthropic</li><li class="v-google">Google</li><li class="v-openai">OpenAI</li></ul><div class="tl">' + days + '</div><p class="story-line">' + esc(slide.under) + '</p>' + foot(slide) + '</div>';
+      var more = (slide.bullets || []).map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
+      var moreHtml = more ? '<ul class="bullets tl-notes">' + more + '</ul>' : "";
+      return '<div class="slide-inner"><h2>' + esc(slide.title) + '</h2><ul class="tl-legend"><li class="v-anthropic">Anthropic</li><li class="v-google">Google</li><li class="v-openai">OpenAI</li></ul><div class="tl">' + days + '</div><p class="story-line">' + esc(slide.under) + '</p>' + moreHtml + foot(slide) + '</div>';
     }
     var items = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
     var opener = slide.opener ? " opener" : "";
