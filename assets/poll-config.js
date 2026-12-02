@@ -7,5 +7,5 @@ window.AIAFTEN_POLL = {
   topic: "aiaften-tonsberg-20261203-k7m",
   key: "kveld3des-7f3a",
   /* Lim inn web-app-adressen fra Apps Script her. Tom streng skjuler e-poststeget. */
-  epostUrl: ""
+  epostUrl: "https://script.google.com/macros/s/AKfycbxGxV2uusE3KreW_uEPpQ3vfCkZsCS_Q--1Cfl6pGDW6IaZe-8QTlRhINmLCultFRei/exec"
 };
