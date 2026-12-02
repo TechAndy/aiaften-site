@@ -34,6 +34,18 @@ https://www.tfnf.no/liste-arrangementer?aiaften-28335
 - `assets/ai-aften-merke-web.png`, `assets/ai-aften-cover-960.png`, `assets/ai-aften-cover-1600.png` og `assets/ai-aften-cover-og.png` er web-utgaver
 - `og:image` bruker cover-bildet i 1200×675
 
+## Månedens AI-nytt
+
+`/nytt/` er presentasjonen for storskjerm. `/stem/` er siden publikum stemmer på. Begge er merket `noindex` og er ikke med i menyen eller `sitemap.xml`.
+
+Tellingen går via [ntfy.sh](https://ntfy.sh), uten konto. På denne maskinen (localhost) er det demomodus: stemmer deles bare mellom faner. På aiaften.no er tellingen felles. ntfy tillater et begrenset antall meldinger per IP-adresse i døgnet, så salen bør stemme på mobilnett og ikke på samme wifi.
+
+Presentatørlenke, med nøkkel så avstemningen følger sliden og kan nullstilles:
+
+`https://aiaften.no/nytt/?nokkel=kveld3des-7f3a`
+
+Nøkkelen ligger i `assets/poll-config.js`. Pil høyre starter fra velkomstskjermen. `N` er notater, `O` er slideoversikt, `R` nullstiller stemmer.
+
 ## Publisering
 
 Roten i repoet er nettstedet. `CNAME` er satt til `aiaften.no` for GitHub Pages. Pek domenet til GitHub Pages, Netlify eller Vercel, og publiser uten byggesteg (publiseringsmappe `/`).

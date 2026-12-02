@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Månedens AI-nytt – AI:Aften</title>
+  <meta name="theme-color" content="#14213D">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <section class="arrival" id="arrival" aria-label="Velkommen">
+    <div class="arrival-card">
+      <img class="logo-wide" src="../ai-aften-cover.svg" alt="AI:Aften Tønsberg" width="1920" height="1080">
+      <h1 class="welcome">Velkommen</h1>
+      <p class="start-note">Programmet starter 19.00</p>
+      <ul class="partners">
+        <li class="partner">
+          <p class="role">Lokaler og nettverk</p>
+          <p class="name">Tønsberg og Færder Næringsforening</p>
+        </li>
+        <li class="partner">
+          <p class="role">Pizza</p>
+          <p class="name">Aider</p>
+        </li>
+        <li class="partner">
+          <p class="role">Forfriskninger</p>
+          <p class="name">Two Hundred</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="deck" id="deck"></main>
+
+  <div class="corner"><img src="../ai-aften-merke.svg" alt="" width="1080" height="1080"></div>
+  <button class="nav-hit prev" type="button" id="hit-prev" aria-label="Forrige"></button>
+  <button class="nav-hit next" type="button" id="hit-next" aria-label="Neste"></button>
+  <div class="chrome">
+    <strong>AI:Aften</strong>
+    <span id="poll-status"></span>
+    <span id="counter"></span>
+  </div>
+
+  <aside class="notes" id="notes" hidden>
+    <p class="cut">Notater</p>
+    <p id="notes-body"></p>
+    <div class="notes-actions">
+      <button type="button" id="notes-reset">Nullstill stemmer</button>
+    </div>
+  </aside>
+  <aside class="overview" id="overview" hidden></aside>
+
+  <script src="../assets/poll-config.js"></script>
+  <script src="../assets/questions.js"></script>
+  <script src="../assets/poll.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

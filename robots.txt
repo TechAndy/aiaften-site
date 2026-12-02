@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /nytt/
+Disallow: /stem/
 
 Sitemap: https://aiaften.no/sitemap.xml
