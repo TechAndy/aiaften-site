@@ -38,7 +38,9 @@ https://www.tfnf.no/liste-arrangementer?aiaften-28335
 
 `/nytt/` er presentasjonen for storskjerm. `/stem/` er siden publikum stemmer på. Begge er merket `noindex` og er ikke med i menyen eller `sitemap.xml`.
 
-Tellingen går via [ntfy.sh](https://ntfy.sh), uten konto. På denne maskinen (localhost) er det demomodus: stemmer deles bare mellom faner. På aiaften.no er tellingen felles. ntfy tillater et begrenset antall meldinger per IP-adresse i døgnet, så salen bør stemme på mobilnett og ikke på samme wifi.
+Tellingen går via [ntfy.sh](https://ntfy.sh), uten konto. På denne maskinen (localhost) er det demomodus: stemmer deles bare mellom faner. På aiaften.no lytter bare storskjermen. Telefonen sender én stemme og åpner ikke en strøm. Spørsmålet ligger i QR-koden.
+
+ntfy teller 250 sendte meldinger per døgn per IP-adresse. Å lytte teller ikke med i de 250. Felles wifi er én IP, så omtrent 50 personer kan svare på de fire faste spørsmålene (200 stemmer). Svarer alle på alle seks, kan kvoten ryke.
 
 Presentatørlenke, med nøkkel så avstemningen følger sliden og kan nullstilles:
 

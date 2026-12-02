@@ -1,7 +1,8 @@
 /* Felles telling for storskjerm og telefon.
-   Live: ntfy.sh, samme mønster som presentasjonen på fjellhoy.com
-   (POST tekst, lytt via SSE). Siste stemme per telefon per spørsmål
-   etter siste nullstilling teller. Demomodus deler bare faner lokalt. */
+   Bare storskjermen (html data-lytt="ja") åpner én SSE-strøm.
+   Telefonen publiserer én stemme og lytter ikke. Spørsmålet står i QR-koden.
+   250 meldinger/døgn hos ntfy er sendte meldinger, ikke lytting.
+   Demomodus deler bare faner lokalt. */
 (function (global) {
   var cfg = global.AIAFTEN_POLL || {};
   var QUESTIONS = global.AIAFTEN_QUESTIONS || [];
@@ -10,6 +11,10 @@
   var onLocal = host === "localhost" || host === "127.0.0.1";
   var demo = params.get("demo") === "1" || (!cfg.topic) || (onLocal && params.get("live") !== "1");
   var canControl = demo || (!!cfg.key && params.get("nokkel") === cfg.key);
+  var listen = document.documentElement.getAttribute("data-lytt") === "ja";
+  var urlQuestion = params.get("q") || "";
+  var urlReset = parseInt(params.get("r") || "0", 10);
+  if (!urlReset || urlReset < 0) urlReset = 0;
   var byId = {};
   QUESTIONS.forEach(function (q) { byId[q.id] = q; });
 
@@ -215,21 +220,11 @@
   }
 
   function setActive(poll, force) {
-    if (!canControl) return;
+    if (!canControl || !demo) return;
     var id = poll && byId[poll] ? poll : "";
-    if (!force && snapshot.active === id && demo) {
-      /* still publish on live so a reloaded phone hears it */
-    }
-    if (demo) {
-      if (snapshot.active === id && !force) return;
-      snapshot.active = id;
-      writeDemo();
-      return;
-    }
-    publish({ t: "active", poll: id, k: cfg.key, at: Date.now() }).catch(function () {
-      snapshot.mode = "offline";
-      emit();
-    });
+    if (snapshot.active === id && !force) return;
+    snapshot.active = id;
+    writeDemo();
   }
 
   function vote(poll, option) {
@@ -303,8 +298,11 @@
       if (ev.key === demoKey()) readDemo(), emit();
     });
     snapshot.mode = "demo";
-  } else {
+  } else if (listen) {
     connect();
+  } else {
+    snapshot.mode = "publish";
+    snapshot.resetAt = urlReset;
   }
 
   /* ---------- QR, samme tegner som fjellhoy-presentasjonen ---------- */
@@ -540,6 +538,7 @@
     questions: QUESTIONS,
     question: function (id) { return byId[id] || null; },
     votePageUrl: votePageUrl,
+    urlQuestion: urlQuestion,
     voterId: voterId,
     savedChoice: savedChoice,
     saveChoice: saveChoice,

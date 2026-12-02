@@ -14,14 +14,13 @@
   }
 
   function draw(state) {
-    var id = state.active || "";
+    var fromQr = poll.urlQuestion && poll.question(poll.urlQuestion) ? poll.urlQuestion : "";
+    var id = fromQr || (poll.demo ? (state.active || "") : "");
     var q = id ? poll.question(id) : null;
     if (!q) {
       shown = "";
-      heading.textContent = state.mode === "connecting" ? "Henter spørsmålet…" : "Ingen avstemning akkurat nå";
-      lead.textContent = state.mode === "offline"
-        ? "Får ikke kontakt. Sjekk nettverket. Spørsmålet vises når forbindelsen er tilbake."
-        : "Følg med på skjermen. Spørsmålet vises her når det åpnes.";
+      heading.textContent = "Skann QR-koden på skjermen";
+      lead.textContent = "Da åpnes spørsmålet som vises nå. Ett trykk, én stemme.";
       options.innerHTML = "";
       return;
     }

@@ -273,9 +273,16 @@
   overviewEl.appendChild(overviewList);
 
   function paintQr() {
-    var canvas = document.querySelector(".slide.is-on canvas.qr");
+    var slide = document.querySelector(".slide.is-on");
+    var canvas = slide && slide.querySelector("canvas.qr");
     if (!canvas) return;
-    poll.paintQr(canvas, "https://aiaften.no/stem", 320);
+    var id = slide.getAttribute("data-poll");
+    var epoch = poll.getState().resetAt || 0;
+    var url = "https://aiaften.no/stem?q=" + id;
+    if (epoch) url += "&r=" + epoch;
+    if (canvas.getAttribute("data-url") === url) return;
+    canvas.setAttribute("data-url", url);
+    poll.paintQr(canvas, url, 320);
   }
 
   function renderBars(pid) {
@@ -460,6 +467,7 @@
     var current = SLIDES[index];
     if (started && current && current.poll) {
       renderBars(current.poll);
+      paintQr();
       var hint = document.querySelector(".slide.is-on [data-poll-hint]");
       if (hint) hint.textContent = statusText(state);
     }

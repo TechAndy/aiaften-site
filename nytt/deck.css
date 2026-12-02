@@ -80,8 +80,8 @@ body.is-deck .arrival { display: none; }
 
 .logo-wide {
   width: auto;
-  height: min(32vh, 360px);
-  max-width: min(760px, 86vw);
+  height: min(26vh, 300px);
+  max-width: min(680px, 78vw);
   display: block;
   margin: 0 auto;
 }
@@ -124,13 +124,39 @@ body.is-deck .arrival { display: none; }
   text-transform: uppercase;
 }
 
-.partner .name {
-  margin: 0.45rem 0 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(1.45rem, 2.8vh, 2.15rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+.partner-mark {
+  margin-top: 0.75rem;
+  min-height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-mark img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo-tile {
+  background: #fff;
+  border-radius: 18px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 300px);
+}
+
+.logo-tile img { max-height: 188px; }
+
+.logo-tile .two { max-height: 62px; width: 100%; }
+
+.partner-mark .aider {
+  width: min(100%, 280px);
+  height: auto;
 }
 
 .deck { display: none; min-height: 100%; }
