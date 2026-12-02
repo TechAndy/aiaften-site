@@ -104,41 +104,78 @@
     {
       id: "carbon-fable",
       kind: "story",
-      title: "Carbon mot Fable: halv pris, ikke halv regning",
+      title: "Tokenpris er ikke regningen",
       bullets: [
-        "Fable 5.2 er smartest: 65 mot 60 i uavhengig test.",
-        "Carbon koster halvparten per token (4/20 mot 8/40 dollar), men bruker flere tokens. Per oppgave: 7,76 mot 9,08 dollar (begge på high).",
-        "Fable vinner på koding og kunnskap. Carbon vinner på automatisering og forstår også tale og video.",
-        "Fable er raskere: 108 mot 58 tokens i sekundet, og 15 mot 36 minutter per testoppgave.",
-        "Google doblet Carbon-prisen da introprisen gikk ut: fra 2/10 til 4/20 dollar."
+        "Fable 5.2 er smartest: 65 mot 62 for GPT-6.2 Astra og 60 for Gemini 4 Carbon.",
+        "Fable og Astra har samme tokenpris (8 / 40 dollar), men Astra bruker 5,5 ganger færre tokens og koster 2,07 mot 9,08 dollar per oppgave.",
+        "Carbon har halv tokenpris, men er bare 15 % billigere enn Fable per oppgave, fordi den bruker flest tokens.",
+        "Astra skriver tregest, men blir ferdig først: 7,7 minutter mot 15,2 for Fable og 35,5 for Carbon."
       ],
-      sources: "Kilde: artificialanalysis.ai · blog.google · ai.google.dev · anthropic.com",
+      sources: "Kilde: artificialanalysis.ai (nivå high for alle tre i kostnad, tokens, fart og tid)",
       viz: {
         kind: "aa",
+        legend: true,
         source: "Kilde: artificialanalysis.ai, hentet 2.12",
         blocks: [
           {
-            type: "cols",
-            title: "Intelligens",
-            caption: "Høyeste nivå hver modell er testet på",
+            type: "trios",
+            title: "Intelligens, høyeste nivå",
+            caption: "Høyeste nivå hver modell er testet på. Carbon bare til high.",
             rows: [
-              { name: "Fable max", value: 65, label: "65", win: true },
-              { name: "Carbon high", value: 60, label: "60" }
+              { metric: "Indeks", items: [
+                { name: "Fable", value: 65, label: "65", tone: "anthropic" },
+                { name: "Astra", value: 62, label: "62", tone: "openai" },
+                { name: "Carbon", value: 60, label: "60", tone: "google" }
+              ] }
             ]
           },
           {
-            type: "pairs",
+            type: "trios",
             title: "Samme innstilling (high)",
             rows: [
-              { metric: "Kostnad $", better: "low", a: { name: "Fable", value: 9.08, label: "9,08" }, b: { name: "Carbon", value: 7.76, label: "7,76" } },
-              { metric: "Tokens", better: "low", a: { name: "Fable", value: 97841, label: "97 841" }, b: { name: "Carbon", value: 122768, label: "122 768" } },
-              { metric: "Fart /s", better: "high", a: { name: "Fable", value: 107.6, label: "107,6" }, b: { name: "Carbon", value: 57.6, label: "57,6" } },
-              { metric: "Tid, min", better: "low", a: { name: "Fable", value: 15.2, label: "15,2" }, b: { name: "Carbon", value: 35.5, label: "35,5" } }
+              { metric: "Indeks", items: [
+                { name: "Fable", value: 61.9, label: "61,9", tone: "anthropic" },
+                { name: "Astra", value: 60.3, label: "60,3", tone: "openai" },
+                { name: "Carbon", value: 60.1, label: "60,1", tone: "google" }
+              ] },
+              { metric: "Kostnad $", items: [
+                { name: "Fable", value: 9.08, label: "9,08", tone: "anthropic" },
+                { name: "Astra", value: 2.07, label: "2,07", tone: "openai" },
+                { name: "Carbon", value: 7.76, label: "7,76", tone: "google" }
+              ] },
+              { metric: "Tokens", items: [
+                { name: "Fable", value: 97841, label: "97 841", tone: "anthropic" },
+                { name: "Astra", value: 17828, label: "17 828", tone: "openai" },
+                { name: "Carbon", value: 122768, label: "122 768", tone: "google" }
+              ] },
+              { metric: "Fart /s", items: [
+                { name: "Fable", value: 107.6, label: "107,6", tone: "anthropic" },
+                { name: "Astra", value: 38.6, label: "38,6", tone: "openai" },
+                { name: "Carbon", value: 57.6, label: "57,6", tone: "google" }
+              ] },
+              { metric: "Tid, min", items: [
+                { name: "Fable", value: 15.2, label: "15,2", tone: "anthropic" },
+                { name: "Astra", value: 7.7, label: "7,7", tone: "openai" },
+                { name: "Carbon", value: 35.5, label: "35,5", tone: "google" }
+              ] }
+            ]
+          },
+          {
+            type: "trios",
+            title: "Intelligens per dollar",
+            caption: "Poeng per dollar, regnet ut fra AA. Samme farge, bare verdier.",
+            neutral: true,
+            rows: [
+              { metric: "High", items: [
+                { name: "Fable", value: 6.8, label: "6,8" },
+                { name: "Astra", value: 29.1, label: "29,1" },
+                { name: "Carbon", value: 7.7, label: "7,7" }
+              ] }
             ]
           }
         ]
       },
-      notes: "Hentet 2.12 fra Artificial Analysis, de innebygde JSON-dataene: https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon. Indeks 65 er Fable på max (64,8), 60 er Carbon på high (60,1). 9,08 og 7,76 dollar er begge på high. Fable på high scorer 61,9, ikke på grafen. Fart 107,6 mot 57,6, på skjerm avrundet til 108 mot 58. Tid 15,2 mot 35,5 minutter. AA oppdaterer fart og tid løpende, snitt siste 5 dager. Kjørt med Anthropics default fallback. Kostnad er listepris med AAs caching, ikke en faktura."
+      notes: "Hentet 2.12. Graf 1 er høyeste nivå: Fable max 64,8 (vist 65) og Astra max 62,2 (vist 62) fra https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-astra. Carbon high 60,1 (vist 60), Carbons høyeste nivå, fra https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon. Graf 2 er high for alle tre: indeks 61,9 / 60,3 / 60,1, kostnad 9,08 / 2,07 / 7,76 dollar, tokens 97 841 / 17 828 / 122 768, fart 107,6 / 38,6 / 57,6, tid 15,2 / 7,7 / 35,5 minutter. Intelligens per dollar er indeks på high delt på kostnad på high: 61,9/9,08 = 6,8, 60,3/2,07 = 29,1, 60,1/7,76 = 7,7. Samme farge, ingen vinner. Fart og tid er snitt siste 5 dager. Fable er kjørt med Anthropics default fallback. Kostnad er listepris med AAs caching, ikke en faktura."
     },
     {
       id: "video",
@@ -171,40 +208,77 @@
     {
       id: "opus-hydrogen",
       kind: "story",
-      title: "Opus mot Hydrogen: toppklasse mot hverdagsmodell",
+      title: "Opus, Neon og Sol: smartest, best balanse, billigst",
       bullets: [
-        "Opus 5.5 er smartest: 59 mot 54, best på koding og lange oppgaver.",
-        "Hydrogen på høyeste nivå slår Opus på vanlig nivå (54 mot 52), og koster mindre per oppgave (3,16 mot 3,46 dollar).",
-        "Rettferdige par: Opus mot Carbon er dødt løp (59 mot 60, samme pris). Sonnet 5.5 mot Hydrogen er nesten likt (55 mot 54), men Hydrogen koster en tredjedel per oppgave.",
-        "Hydrogen skriver rundt 50 % raskere: 162 mot 115 tokens i sekundet. Den tar også inn tale og video, Opus bare tekst og bilde.",
-        "Google: Hydrogen finner på fem ganger sjeldnere enn forgjengeren."
+        "På beste nivå er Gemini 4 Neon smartest: 62 mot 59 for Claude Opus 5.5 og 57 for GPT-6.2 Sol.",
+        "På samme innstilling (high) scorer Neon 60 til 3,74 dollar per oppgave. Opus scorer 52 til nesten samme pris.",
+        "GPT-6.2 Sol koster 0,56 dollar per oppgave, en sjettedel av Opus, og scorer likevel høyere enn Opus på high.",
+        "Opus skriver raskest (104 tokens/s), men Sol blir ferdig først fordi den bruker tre ganger færre tokens."
       ],
-      sources: "Kilde: artificialanalysis.ai · blog.google",
+      sources: "Kilde: artificialanalysis.ai (nivå high for alle tre i kostnad, tokens, fart og tid)",
       viz: {
         kind: "aa",
+        legend: true,
         source: "Kilde: artificialanalysis.ai, hentet 2.12",
         blocks: [
           {
-            type: "pairs",
-            title: "Beste nivå",
+            type: "trios",
+            title: "Intelligens, høyeste nivå",
             rows: [
-              { metric: "Indeks", better: "high", a: { name: "Opus", value: 59, label: "59" }, b: { name: "Hydrogen", value: 54, label: "54" } },
-              { metric: "Kostnad $", better: "low", a: { name: "Opus", value: 10.04, label: "10,04" }, b: { name: "Hydrogen", value: 3.16, label: "3,16" } },
-              { metric: "Fart /s", better: "high", a: { name: "Opus", value: 114.6, label: "114,6" }, b: { name: "Hydrogen", value: 159, label: "159" } },
-              { metric: "Tid, min", better: "low", a: { name: "Opus", value: 25.2, label: "25,2" }, b: { name: "Hydrogen", value: 16.2, label: "16,2" } }
+              { metric: "Indeks", items: [
+                { name: "Neon", value: 62, label: "62", tone: "google" },
+                { name: "Opus", value: 59, label: "59", tone: "anthropic" },
+                { name: "Sol", value: 57, label: "57", tone: "openai" }
+              ] }
             ]
           },
           {
-            type: "pairs",
-            title: "Hydrogen fullt mot Opus vanlig",
+            type: "trios",
+            title: "Samme innstilling (high)",
             rows: [
-              { metric: "Indeks", better: "high", a: { name: "Opus", value: 52, label: "52" }, b: { name: "Hydrogen", value: 54, label: "54" } },
-              { metric: "Kostnad $", better: "low", a: { name: "Opus", value: 3.46, label: "3,46" }, b: { name: "Hydrogen", value: 3.16, label: "3,16" } }
+              { metric: "Indeks", items: [
+                { name: "Opus", value: 51.8, label: "51,8", tone: "anthropic" },
+                { name: "Neon", value: 59.8, label: "59,8", tone: "google" },
+                { name: "Sol", value: 54.8, label: "54,8", tone: "openai" }
+              ] },
+              { metric: "Kostnad $", items: [
+                { name: "Opus", value: 3.46, label: "3,46", tone: "anthropic" },
+                { name: "Neon", value: 3.74, label: "3,74", tone: "google" },
+                { name: "Sol", value: 0.56, label: "0,56", tone: "openai" }
+              ] },
+              { metric: "Tokens", items: [
+                { name: "Opus", value: 60071, label: "60 071", tone: "anthropic" },
+                { name: "Neon", value: 90188, label: "90 188", tone: "google" },
+                { name: "Sol", value: 20160, label: "20 160", tone: "openai" }
+              ] },
+              { metric: "Fart /s", items: [
+                { name: "Opus", value: 103.9, label: "103,9", tone: "anthropic" },
+                { name: "Neon", value: 95.2, label: "95,2", tone: "google" },
+                { name: "Sol", value: 59.4, label: "59,4", tone: "openai" }
+              ] },
+              { metric: "Tid, min", items: [
+                { name: "Opus", value: 9.6, label: "9,6", tone: "anthropic" },
+                { name: "Neon", value: 15.8, label: "15,8", tone: "google" },
+                { name: "Sol", value: 5.7, label: "5,7", tone: "openai" }
+              ] }
+            ]
+          },
+          {
+            type: "trios",
+            title: "Intelligens per dollar",
+            caption: "Poeng per dollar, regnet ut fra AA. Samme farge, bare verdier.",
+            neutral: true,
+            rows: [
+              { metric: "High", items: [
+                { name: "Opus", value: 15.0, label: "15,0" },
+                { name: "Neon", value: 16.0, label: "16,0" },
+                { name: "Sol", value: 97.9, label: "97,9" }
+              ] }
             ]
           }
         ]
       },
-      notes: "Hentet 2.12 fra Artificial Analysis: https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-hydrogen. Beste nivå er Opus max mot Hydrogen xhigh: indeks 59 mot 54 (59,1 og 54,1), kostnad 10,04 mot 3,16 dollar, fart 114,6 mot 159,0, tokens 173 313 mot 154 406, tid 25,2 mot 16,2 minutter. Hydrogen xhigh mot Opus high: indeks 54 mot 52 (54,1 og 51,8), kostnad 3,16 mot 3,46 dollar. Fart og tid er snitt siste 5 dager. Default fallback. Listepris, ikke en faktura. «Fem ganger sjeldnere» er Googles eget tall, mot Gemini 3.8 Flash."
+      notes: "Hentet 2.12 kl. 22:15. Neon xhigh 61,6 (vist 62) og Opus max 59,1 (vist 59) fra https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-neon. Sol max 57,3 (vist 57) fra https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-gpt-6-2-sol. Graf 2 er high for alle: indeks 51,8 / 59,8 / 54,8, kostnad 3,46 / 3,74 / 0,56 dollar, tokens 60 071 / 90 188 / 20 160, fart 103,9 / 95,2 / 59,4, tid 9,6 / 15,8 / 5,7 minutter. Punktet sier 60 for Neon på high, det er 59,8 avrundet, og 52 for Opus, det er 51,8 avrundet, og 104 tokens/s er 103,9. Intelligens per dollar er indeks på high delt på kostnad på high: 51,8/3,46 = 15,0, 59,8/3,74 = 16,0, 54,8/0,56 = 97,9. Samme farge, ingen vinner. Fart og tid er snitt siste 5 dager. Opus er kjørt med Anthropics default fallback. Kostnad er listepris med AAs caching, ikke en faktura."
     },
     {
       id: "oppgave",
@@ -430,6 +504,33 @@
     return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' + body + '</svg>';
   }
 
+  var VENDOR = { anthropic: "#c6a15a", google: "#7eb6d6", openai: "#f4efe6", neutral: "#e4d2a8" };
+
+  function trioBoard(board) {
+    var rows = board.rows;
+    var w = 640;
+    var rowH = 44;
+    var h = rows.length * rowH + 6;
+    var metricW = 108;
+    var slot = (w - metricW) / 3;
+    var body = rows.map(function (row, i) {
+      var max = Math.max.apply(null, row.items.map(function (item) { return item.value; }));
+      var y = i * rowH + 18;
+      var bars = row.items.map(function (item, j) {
+        var x = metricW + j * slot;
+        var inner = slot - 14;
+        var bw = Math.max(8, inner * (item.value / max));
+        var fill = board.neutral ? VENDOR.neutral : VENDOR[item.tone];
+        return '<text class="pair-name" x="' + (x + 2).toFixed(1) + '" y="' + y + '">' + esc(item.name) + '</text>' +
+          '<text class="pair-value" x="' + (x + inner).toFixed(1) + '" y="' + y + '" text-anchor="end">' + esc(item.label) + '</text>' +
+          '<rect class="bar-grow-x" style="animation-delay:' + (0.05 + (i * 3 + j) * 0.035) + 's" x="' + (x + 2).toFixed(1) + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="14" rx="3" fill="' + fill + '"></rect>';
+      }).join("");
+      var metric = row.metric ? '<text class="pair-metric" x="0" y="' + (y + 12) + '">' + esc(row.metric) + '</text>' : "";
+      return metric + bars;
+    }).join("");
+    return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(board.title) + '">' + body + '</svg>';
+  }
+
   function renderViz(viz) {
     if (!viz) return "";
     if (viz.kind === "line") {
@@ -438,11 +539,14 @@
     if (viz.kind === "aa") {
       var blocks = viz.blocks.map(function (block) {
         var caption = block.caption ? '<p class="chart-note">' + esc(block.caption) + '</p>' : "";
-        var graphic = block.type === "pairs" ? pairBoard(block) : barGroup(block);
+        var graphic = block.type === "trios" ? trioBoard(block) : (block.type === "pairs" ? pairBoard(block) : barGroup(block));
         return '<div class="mini-group"><p class="chart-kicker">' + esc(block.title) + '</p>' + graphic + caption + '</div>';
       }).join("");
       var source = viz.source ? '<p class="chart-note">' + esc(viz.source) + '</p>' : "";
-      return '<div class="mini-charts">' + blocks + source + '</div>';
+      var legend = viz.legend
+        ? '<ul class="tl-legend chart-legend"><li class="v-anthropic">Anthropic</li><li class="v-google">Google</li><li class="v-openai">OpenAI</li></ul>'
+        : "";
+      return '<div class="mini-charts">' + legend + blocks + source + '</div>';
     }
     if (viz.kind === "hlog") {
       var note = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
