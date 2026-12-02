@@ -443,15 +443,30 @@
     var minI = 0;
     vals.forEach(function (value, i) { if (value < vals[minI]) minI = i; });
     var lastI = vals.length - 1;
+    var total = 0;
+    var toMin = 0;
+    for (var s = 1; s < pts.length; s++) {
+      var dx = pts[s].x - pts[s - 1].x;
+      var dySeg = pts[s].y - pts[s - 1].y;
+      var len = Math.sqrt(dx * dx + dySeg * dySeg);
+      total += len;
+      if (s <= minI) toMin += len;
+    }
+    var minAt = total ? (toMin / total) * 50 : 37;
+    var minIn = Math.min(49, minAt + 3.5);
     var marks = [0, minI, lastI];
     var labels = marks.map(function (i) {
       var p = pts[i];
       var anchor = i === 0 ? "start" : (i === lastI ? "end" : "middle");
       var dy = i === minI ? 22 : -12;
-      return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#e4d2a8"></circle>' +
-        '<text class="bar-value" x="' + p.x.toFixed(1) + '" y="' + (p.y + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(viz.labels[i]) + '</text>';
+      var cls = i === 0 ? "spark-mark spark-mark-start" : (i === minI ? "spark-mark spark-mark-min" : "spark-mark spark-mark-end");
+      return '<g class="' + cls + '">' +
+        '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#e4d2a8"></circle>' +
+        '<text class="bar-value" x="' + p.x.toFixed(1) + '" y="' + (p.y + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(viz.labels[i]) + '</text>' +
+        '</g>';
     }).join("");
-    return '<svg class="mini-chart spark-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' +
+    var motion = '<style>@keyframes spark-min{0%,' + minAt.toFixed(2) + '%{opacity:0}' + minIn.toFixed(2) + '%,100%{opacity:1}}@keyframes spark-end{0%,50%{opacity:0}53.5%,100%{opacity:1}}</style>';
+    return motion + '<svg class="mini-chart spark-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' +
       '<polyline class="spark" pathLength="100" points="' + poly + '"></polyline>' +
       labels + '</svg>';
   }

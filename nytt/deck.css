@@ -397,8 +397,12 @@ h2 .joke-rest { color: var(--gold); font-weight: 500; }
   stroke-linejoin: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: spark-draw 0.9s ease-out both;
 }
+.slide.is-on .spark { animation: spark-draw 6s linear infinite; }
+.spark-mark-min,
+.spark-mark-end { opacity: 0; }
+.slide.is-on .spark-mark-min { animation: spark-min 6s linear infinite; }
+.slide.is-on .spark-mark-end { animation: spark-end 6s linear infinite; }
 .chart-note { margin: 0.2rem 0 0; color: rgba(244, 239, 230, 0.62); font-size: 0.85rem; }
 
 .table-slide { width: 100%; }
@@ -757,7 +761,9 @@ body:not(.is-deck) .nav-hit { display: none; }
 }
 
 @keyframes spark-draw {
-  to { stroke-dashoffset: 0; }
+  0% { stroke-dashoffset: 100; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
 }
 
 @media (max-width: 900px) {
@@ -781,8 +787,12 @@ body:not(.is-deck) .nav-hit { display: none; }
   .slide.is-on .agent-table tbody tr,
   .bar-grow,
   .bar-grow-x,
-  .spark { animation: none; }
+  .slide.is-on .spark,
+  .slide.is-on .spark-mark-min,
+  .slide.is-on .spark-mark-end { animation: none; }
   .spark { stroke-dashoffset: 0; }
+  .spark-mark-min,
+  .spark-mark-end { opacity: 1; }
   .fill { transition: none; }
 }
 
