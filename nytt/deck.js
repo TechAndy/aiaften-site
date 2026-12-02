@@ -171,12 +171,28 @@
       title: "Norge og din hverdag",
       bullets: [
         "Bare 5 % av norske virksomheter sier AI er fullt tatt i bruk (BearingPoint, 40 toppledere).",
-        "Globalt er tallet 11 %. Blant dem som har tatt AI i bruk, melder 57 % både høyere inntekter og lavere kostnader.",
-        "Dots er nå med i ChatGPT Plus i Norge: en assistent med egen datamaskin i skyen som kan jobbe i e-post og kalender. Viktige handlinger må du godkjenne.",
-        "Før krevde det typisk Pro fra 100 dollar i måneden. Nå er det med i Plus til 20 dollar."
+        "Globalt er tallet 11 %, og 57 % av dem som har tatt AI i bruk, melder både høyere inntekter og lavere kostnader.",
+        "Fem offentlige aktører har brukt 31 millioner kroner på AI, men ingen vet nøyaktig effekt. Nav har 4 000 brukere på Copilot.",
+        "Regjeringen innfører en lisensordning for nye datasentre, for å styre kraftbruken."
       ],
-      sources: "Kilde: BearingPoint · openai.com",
-      notes: "BearingPoint er basert på 40 norske toppledere, et lite utvalg. 11 % og 57 % er fra samme undersøkelse, 17. november. Plus til 20 dollar og Pro fra 100 dollar er OpenAI 2. desember."
+      sources: "Kilde: BearingPoint · kode24 · regjeringen.no",
+      notes: "Si «ifølge kode24» om Nav-tallet."
+    },
+    {
+      id: "agenter",
+      kind: "table",
+      title: "Agentene som gjør jobben, ikke bare svarer",
+      columns: ["Agent", "Fra", "Hva den gjør", "I Norge"],
+      rows: [
+        { cells: ["Dots", "OpenAI (ChatGPT Plus)", "Følger med på e-post, regninger og avtaler, spør før den handler"], here: true },
+        { cells: ["Grok Bot", "xAI", "AI-kolleger med egen datamaskin i skyen som logger inn i verktøyene dine. Cursor velger modellen for hver jobb"], here: true },
+        { cells: ["Tasks i Gemini", "Google", "Bytt fra Chat til Task, så gjør Gemini jobben i bakgrunnen. I USA ringer den også bedrifter og betaler"], here: false },
+        { cells: ["Claude Duet", "Anthropic", "Egen app der Claude jobber i appene dine og spør før den sender, betaler eller sletter"], here: false },
+        { cells: ["Muse", "Meta", "Personlig agent i egen app og WhatsApp. Booker, fyller ut skjemaer, forhandler"], here: false }
+      ],
+      line: "Agentene finnes, men flere av dem er ikke slått på for norske brukere ennå.",
+      sources: "Kilde: openai.com · grok.com · blog.google · claude.com · about.fb.com",
+      notes: "Bare Dots og Grok Bot er på i Norge nå. Tasks, Duet og Muse finnes, men er ikke slått på for norske brukere ennå."
     },
     {
       id: "tre-ting",
@@ -303,6 +319,18 @@
       var more = (slide.bullets || []).map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
       var moreHtml = more ? '<ul class="bullets tl-notes">' + more + '</ul>' : "";
       return '<div class="slide-inner"><h2>' + esc(slide.title) + '</h2><ul class="tl-legend"><li class="v-anthropic">Anthropic</li><li class="v-google">Google</li><li class="v-openai">OpenAI</li></ul><div class="tl">' + days + '</div><p class="story-line">' + esc(slide.under) + '</p>' + moreHtml + foot(slide) + '</div>';
+    }
+    if (slide.kind === "table") {
+      var head = slide.columns.map(function (col) { return "<th>" + esc(col) + "</th>"; }).join("");
+      var rows = slide.rows.map(function (row) {
+        var cells = row.cells.map(function (cell) { return "<td>" + esc(cell) + "</td>"; }).join("");
+        var here = row.here
+          ? '<td class="here here-yes">Ja, nå</td>'
+          : '<td class="here here-no">Ikke ennå</td>';
+        return "<tr>" + cells + here + "</tr>";
+      }).join("");
+      var line = slide.line ? '<p class="story-line">' + esc(slide.line) + '</p>' : "";
+      return '<div class="slide-inner table-slide"><h2>' + esc(slide.title) + '</h2><table class="agent-table"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table>' + line + foot(slide) + '</div>';
     }
     var items = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
     var opener = slide.opener ? " opener" : "";

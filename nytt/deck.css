@@ -347,6 +347,36 @@ h2 .joke-rest { color: var(--gold); font-weight: 500; }
 .tl-item.v-openai { border-left: 3px solid #f4efe6; }
 .tl-legend .v-anthropic::before { background: #e4d2a8; }
 
+.table-slide { width: min(1500px, 100%); }
+.agent-table {
+  width: 100%;
+  margin-top: 1.6vh;
+  border-collapse: collapse;
+  font-size: clamp(0.98rem, 2vh, 1.16rem);
+}
+.agent-table th {
+  padding: 0.35rem 0.75rem 0.65rem;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.5);
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.agent-table td {
+  padding: 0.72rem 0.75rem;
+  border-bottom: 1px solid rgba(244, 239, 230, 0.12);
+  line-height: 1.32;
+  vertical-align: top;
+}
+.agent-table td:first-child { font-weight: 700; white-space: nowrap; }
+.agent-table td:nth-child(2) { white-space: nowrap; }
+.here { white-space: nowrap; }
+.here-yes { color: #8fd6a8; font-weight: 700; }
+.here-yes::before { content: "✓ "; }
+.here-no { color: rgba(244, 239, 230, 0.46); }
+
 .quote-slide { text-align: center; }
 .quote-slide h2 { margin-inline: auto; max-width: 16em; font-size: clamp(2.4rem, 6vh, 4.2rem); }
 
@@ -417,6 +447,13 @@ body.has-corner .slide { padding-top: 188px; }
 .slide.is-on .tl-day:nth-child(10) { animation-delay: 0.4s; }
 
 .slide.is-on video { animation: none; }
+
+.slide.is-on .agent-table tbody tr { animation: item-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide.is-on .agent-table tbody tr:nth-child(1) { animation-delay: 0.06s; }
+.slide.is-on .agent-table tbody tr:nth-child(2) { animation-delay: 0.14s; }
+.slide.is-on .agent-table tbody tr:nth-child(3) { animation-delay: 0.22s; }
+.slide.is-on .agent-table tbody tr:nth-child(4) { animation-delay: 0.3s; }
+.slide.is-on .agent-table tbody tr:nth-child(5) { animation-delay: 0.38s; }
 
 .slide-inner { width: min(1180px, 100%); margin: 0 auto; }
 
@@ -671,7 +708,8 @@ body:not(.is-deck) .nav-hit { display: none; }
   .slide.is-on .steps li,
   .slide.is-on .story-line,
   .slide.is-on .tl-notes li,
-  .slide.is-on .tl-day { animation: none; }
+  .slide.is-on .tl-day,
+  .slide.is-on .agent-table tbody tr { animation: none; }
   .fill { transition: none; }
 }
 
