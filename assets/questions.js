@@ -13,7 +13,7 @@ window.AIAFTEN_QUESTIONS = [
   },
   {
     id: "k2b",
-    q: "Hva er din main driver?",
+    q: "Hvilken AI-modell bruker du mest i hverdagen?",
     options: [
       { id: "A", label: "ChatGPT" },
       { id: "B", label: "Copilot" },
