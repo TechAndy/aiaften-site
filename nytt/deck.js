@@ -37,7 +37,13 @@
         "Omsetningen i kvartalet: 115,8 milliarder dollar, dobbelt så mye som året før (+103 %)."
       ],
       sources: "Kilde: anthropic.com · Nasdaq · CNBC · Yahoo Finance · investor.nvidia.com",
-      notes: "1 800 milliarder er CNBCs anslag for utvannet markedsverdi, ikke regnet av oss. CNBC 19. november. Nvidia-kvartalet er deres eget resultat 17. november: 115,8 milliarder dollar, +103 %."
+      viz: {
+        kind: "line",
+        title: "NVDA, sluttkurs i november",
+        values: [202.06, 206.69, 200.13, 181.6, 186.64, 178.67, 168.89, 173.73, 166.19, 162.85, 156.14, 155.46, 150.96, 145.98, 125.53, 165.05, 155.38, 149.3, 150.49, 152.55],
+        labels: { 0: "202,06", 14: "125,53", 19: "152,55" }
+      },
+      notes: "1 800 milliarder er CNBCs anslag for utvannet markedsverdi, ikke regnet av oss. CNBC 19. november. Nvidia-kvartalet er deres eget resultat 17. november: 115,8 milliarder dollar, +103 %. Linjen er daglige sluttkurser for NVDA i november 2026 fra Yahoo Finance (query1.finance.yahoo.com, hentet 2. desember 2026, dollar). Første november-slutt 202,06 den 2. november, laveste 125,53 den 20. november, siste 152,55 den 30. november. Sluttkursen 30. oktober, 204,64, er ikke med."
     },
     {
       id: "openrouter",
@@ -107,7 +113,14 @@
         "Google doblet Carbon-prisen da introprisen gikk ut: fra 2/10 til 4/20 dollar."
       ],
       sources: "Kilde: artificialanalysis.ai · blog.google · ai.google.dev · anthropic.com",
-      notes: "Fart og tid er målinger som varierer fra dag til dag. Fable og Carbon er begge målt på high. Tallene er hentet 2. desember. Prisdoblingen fra 2/10 til 4/20 er Googles egen endring da introprisen gikk ut."
+      viz: {
+        kind: "bars",
+        groups: [
+          { title: "Test", rows: [{ name: "Fable", value: 65, label: "65" }, { name: "Carbon", value: 60, label: "60" }] },
+          { title: "Dollar per oppgave", rows: [{ name: "Fable", value: 9.08, label: "9,08" }, { name: "Carbon", value: 7.76, label: "7,76" }] }
+        ]
+      },
+      notes: "Fart og tid er målinger som varierer fra dag til dag. Fable og Carbon er begge målt på high. Tallene er hentet 2. desember. Prisdoblingen fra 2/10 til 4/20 er Googles egen endring da introprisen gikk ut. Søylene er testen 65 mot 60 og prisen per oppgave 9,08 mot 7,76 dollar, de samme tallene som i punktene."
     },
     {
       id: "video",
@@ -149,7 +162,14 @@
         "Google: Hydrogen finner på fem ganger sjeldnere enn forgjengeren."
       ],
       sources: "Kilde: artificialanalysis.ai · blog.google",
-      notes: "Fart og tid varierer fra dag til dag. Hydrogen er målt på xhigh, Opus på max. «Fem ganger sjeldnere» er Googles eget internt målte tall, mot Gemini 3.8 Flash."
+      viz: {
+        kind: "bars",
+        groups: [
+          { title: "Test", rows: [{ name: "Opus", value: 59, label: "59" }, { name: "Hydrogen", value: 54, label: "54" }] },
+          { title: "Dollar per oppgave", rows: [{ name: "Hydrogen høy", value: 3.16, label: "3,16" }, { name: "Opus vanlig", value: 3.46, label: "3,46" }] }
+        ]
+      },
+      notes: "Fart og tid varierer fra dag til dag. Hydrogen er målt på xhigh, Opus på max. «Fem ganger sjeldnere» er Googles eget internt målte tall, mot Gemini 3.8 Flash. Testsøylene er 59 mot 54. Prissøylene er en annen sammenligning: Hydrogen på høyeste nivå 3,16 dollar mot Opus på vanlig nivå 3,46 dollar."
     },
     {
       id: "oppgave",
@@ -163,7 +183,22 @@
         "Prisfallet er størst nederst: Claude Haiku 5.5 koster en tidel av forgjengeren."
       ],
       sources: "Kilde: regnet ut fra offisielle listepriser · ai.google.dev · platform.claude.com",
-      notes: "Kostnadstallene er listepris uten caching og uten tenketokens. Reell pris kan bli høyere. Haiku 5.5 er 0,10/0,50 dollar mot 1/5 for forgjengeren, hentet 2. desember."
+      viz: {
+        kind: "bars",
+        note: "Logaritmisk skala. Korteste søyle er tegnet ved 1 cent, taket for «under 1 cent».",
+        groups: [
+          {
+            title: "Cent per oppgave",
+            log: true,
+            rows: [
+              { name: "Topp", value: 60, label: "60" },
+              { name: "Mellom", value: 15, label: "15" },
+              { name: "Minste", value: 1, label: "< 1" }
+            ]
+          }
+        ]
+      },
+      notes: "Kostnadstallene er listepris uten caching og uten tenketokens. Reell pris kan bli høyere. Haiku 5.5 er 0,10/0,50 dollar mot 1/5 for forgjengeren, hentet 2. desember. Søylene er 60 cent, 15 cent og under 1 cent. Skalaen er logaritmisk. Den korteste søylen er tegnet ved 1 cent, som er taket i «under 1 cent», ikke en målt pris."
     },
     {
       id: "norge",
@@ -244,6 +279,86 @@
     var take = slide.take ? '<p class="take"><strong>Lærdom</strong> ' + esc(slide.take) + '</p>' : "";
     var src = slide.sources ? '<p class="sources">' + esc(slide.sources) + '</p>' : "";
     return take + src;
+  }
+
+  function barGroup(group) {
+    var rows = group.rows;
+    var w = 400;
+    var h = 164;
+    var n = rows.length;
+    var gap = 28;
+    var barW = Math.min(108, (w - 24 - gap * (n - 1)) / n);
+    var top = 28;
+    var base = 124;
+    var plotH = base - top;
+    var max = Math.max.apply(null, rows.map(function (row) { return row.value; }));
+    var logMin = 0.8;
+    function heightOf(value) {
+      if (!group.log) return plotH * (value / max);
+      var t = (Math.log(value) - Math.log(logMin)) / (Math.log(max) - Math.log(logMin));
+      return Math.max(8, plotH * t);
+    }
+    var total = n * barW + (n - 1) * gap;
+    var x0 = (w - total) / 2;
+    var bars = rows.map(function (row, i) {
+      var bh = heightOf(row.value);
+      var x = x0 + i * (barW + gap);
+      var y = base - bh;
+      var fill = i % 2 === 0 ? "#e4d2a8" : "#b08d57";
+      return '<g>' +
+        '<rect class="bar-grow" style="animation-delay:' + (0.08 + i * 0.1) + 's" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="6" fill="' + fill + '"></rect>' +
+        '<text class="bar-value" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle">' + esc(row.label) + '</text>' +
+        '<text class="bar-name" x="' + (x + barW / 2).toFixed(1) + '" y="' + (base + 28) + '" text-anchor="middle">' + esc(row.name) + '</text>' +
+        '</g>';
+    }).join("");
+    return '<svg class="mini-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(group.title) + '">' + bars + '</svg>';
+  }
+
+  function lineChart(viz) {
+    var vals = viz.values;
+    var w = 460;
+    var h = 168;
+    var left = 16;
+    var right = 16;
+    var top = 28;
+    var base = 140;
+    var min = Math.min.apply(null, vals);
+    var max = Math.max.apply(null, vals);
+    var pad = (max - min) * 0.18;
+    var y0 = min - pad;
+    var y1 = max + pad;
+    var innerW = w - left - right;
+    var innerH = base - top;
+    var pts = vals.map(function (value, i) {
+      var x = left + innerW * (vals.length === 1 ? 0.5 : i / (vals.length - 1));
+      var y = top + innerH * (1 - (value - y0) / (y1 - y0));
+      return { x: x, y: y, value: value };
+    });
+    var poly = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+    var minI = 0;
+    vals.forEach(function (value, i) { if (value < vals[minI]) minI = i; });
+    var marks = [0, minI, vals.length - 1];
+    var labels = marks.map(function (i) {
+      var p = pts[i];
+      var dy = i === minI ? 20 : -10;
+      return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#e4d2a8"></circle>' +
+        '<text class="bar-value" x="' + p.x.toFixed(1) + '" y="' + (p.y + dy).toFixed(1) + '" text-anchor="middle">' + esc(viz.labels[i]) + '</text>';
+    }).join("");
+    return '<svg class="mini-chart spark-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' +
+      '<polyline class="spark" pathLength="100" points="' + poly + '"></polyline>' +
+      labels + '</svg>';
+  }
+
+  function renderViz(viz) {
+    if (!viz) return "";
+    if (viz.kind === "line") {
+      return '<div class="mini-charts"><p class="chart-kicker">' + esc(viz.title) + '</p>' + lineChart(viz) + '</div>';
+    }
+    var groups = viz.groups.map(function (group) {
+      return '<div class="mini-group"><p class="chart-kicker">' + esc(group.title) + '</p>' + barGroup(group) + '</div>';
+    }).join("");
+    var note = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
+    return '<div class="mini-charts">' + groups + note + '</div>';
   }
 
   function slideHtml(slide) {
@@ -334,7 +449,8 @@
     }
     var items = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
     var opener = slide.opener ? " opener" : "";
-    return '<div class="slide-inner' + opener + '"><h2>' + titleHtml(slide) + '</h2><ul class="bullets">' + items + '</ul>' + foot(slide) + '</div>';
+    var split = slide.viz ? " story-split" : "";
+    return '<div class="slide-inner' + opener + split + '"><h2>' + titleHtml(slide) + '</h2><ul class="bullets">' + items + '</ul>' + renderViz(slide.viz) + foot(slide) + '</div>';
   }
 
   SLIDES.forEach(function (slide) {
@@ -508,7 +624,14 @@
     if (poll.canControl && lastActive !== "") poll.setActive("");
     lastActive = "";
     skySet(true);
-    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    }
   }
 
   document.getElementById("hit-next").addEventListener("click", function () { if (started) show(index + 1); });
@@ -541,9 +664,17 @@
       return;
     }
     if (e.key === "f" || e.key === "F") {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(function () {});
-      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      toggleFullscreen();
+      return;
+    }
+    if (e.key === "h" || e.key === "H") {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      notesEl.hidden = true;
+      overviewEl.hidden = true;
+      if (started) toArrival();
       return;
     }
     if (!started) {
