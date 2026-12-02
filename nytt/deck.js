@@ -23,6 +23,17 @@
       notes: "Les høyt fordelingen og ikke døm."
     },
     {
+      id: "tok-over",
+      kind: "story",
+      opener: true,
+      title: "Månedens AI-nytt: modellene tok over",
+      bullets: [
+        "Nye modeller fra Google, Anthropic og OpenAI, og en gratis gigantmodell fra Amazon.",
+        "Tre spørsmål i kveld: Hva kan de nye? Hva koster de? Hvordan velger du riktig?"
+      ],
+      notes: "Åpner resten av segmentet. Tre spørsmål: hva de kan, hva de koster, og hvordan du velger."
+    },
+    {
       id: "markedet",
       kind: "story",
       titleBefore: "Markedet: en ",
@@ -44,17 +55,6 @@
         labels: { 0: "202,06", 14: "125,53", 19: "152,55" }
       },
       notes: "1 800 milliarder er CNBCs anslag for utvannet markedsverdi, ikke regnet av oss. CNBC 19. november. Nvidia-kvartalet er deres eget resultat 17. november: 115,8 milliarder dollar, +103 %. Linjen er daglige sluttkurser for NVDA i november 2026 fra Yahoo Finance (query1.finance.yahoo.com, hentet 2. desember 2026, dollar). Første november-slutt 202,06 den 2. november, laveste 125,53 den 20. november, siste 152,55 den 30. november. Sluttkursen 30. oktober, 204,64, er ikke med."
-    },
-    {
-      id: "tok-over",
-      kind: "story",
-      opener: true,
-      title: "Månedens AI-nytt: modellene tok over",
-      bullets: [
-        "Nye modeller fra Google, Anthropic og OpenAI, og en gratis gigantmodell fra Amazon.",
-        "Tre spørsmål i kveld: Hva kan de nye? Hva koster de? Hvordan velger du riktig?"
-      ],
-      notes: "Åpner resten av segmentet. Tre spørsmål: hva de kan, hva de koster, og hvordan du velger."
     },
     {
       id: "tidslinje",
