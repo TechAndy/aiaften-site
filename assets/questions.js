@@ -1,36 +1,39 @@
-/* B1 og to korte bli-kjent-spørsmål åpner kvelden. B2–B6 står i segmentet. */
-window.AIAFTEN_SURVEY = ["b1", "rolle", "kveld"];
+/* Åpningsspørsmål k2a–k2c. Nye id-er, så gamle teststemmer på b1/rolle/kveld ikke teller. B2–B6 er uendret. */
+window.AIAFTEN_SURVEY = ["k2a", "k2b", "k2c"];
 window.AIAFTEN_QUESTIONS = [
   {
-    id: "b1",
-    q: "Ærlig talt: hvor mye bruker du AI på jobb?",
+    id: "k2a",
+    q: "Hvor er du med AI i dag?",
     options: [
-      { id: "A", label: "Har ikke begynt" },
-      { id: "B", label: "Prøver av og til" },
-      { id: "C", label: "Ukentlig" },
-      { id: "D", label: "Daglig" },
-      { id: "E", label: "AI gjør en god del av jobben min" }
+      { id: "A", label: "Ikke startet ennå" },
+      { id: "B", label: "Tester litt" },
+      { id: "C", label: "Bruker det fast" },
+      { id: "D", label: "Kunne ikke klart meg uten" }
     ]
   },
   {
-    id: "rolle",
-    q: "Hva jobber du med?",
+    id: "k2b",
+    q: "Hva er din main driver?",
     options: [
-      { id: "A", label: "Bank og finans" },
-      { id: "B", label: "Regnskap og rådgivning" },
-      { id: "C", label: "Industri og teknologi" },
-      { id: "D", label: "Offentlig sektor" },
-      { id: "E", label: "Annet" }
+      { id: "A", label: "ChatGPT" },
+      { id: "B", label: "Copilot" },
+      { id: "C", label: "Gemini" },
+      { id: "D", label: "Claude" },
+      { id: "E", label: "Grok" },
+      { id: "F", label: "Muse" },
+      { id: "G", label: "Open source-modeller" },
+      { id: "H", label: "Ingen ennå" }
     ]
   },
   {
-    id: "kveld",
-    q: "Hva vil du ha med deg fra kvelden?",
+    id: "k2c",
+    q: "Hva holder deg mest tilbake?",
     options: [
-      { id: "A", label: "Hva som er nytt" },
-      { id: "B", label: "Noe jeg kan bruke" },
-      { id: "C", label: "Hvordan andre gjør det" },
-      { id: "D", label: "Bli kjent med folk" }
+      { id: "A", label: "Tid" },
+      { id: "B", label: "Vet ikke hvor jeg skal begynne" },
+      { id: "C", label: "Usikker på sikkerhet og data" },
+      { id: "D", label: "Ledelsen er ikke med" },
+      { id: "E", label: "Ingenting, vi er i gang" }
     ]
   },
   {

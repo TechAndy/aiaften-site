@@ -184,9 +184,10 @@ body.is-deck .arrival { display: none; }
   line-height: 1.25;
 }
 
-.result-grid .bars { gap: 0.45rem; }
-.result-grid .bar-row { font-size: 0.92rem; gap: 0.15rem 0.6rem; }
-.result-grid .track { height: 8px; }
+.result-grid .bars { gap: 0.28rem; }
+.result-grid .bar-row { font-size: 0.86rem; gap: 0.05rem 0.45rem; line-height: 1.2; }
+.result-grid .track { height: 6px; }
+.result-grid .num { min-width: 4.4rem; font-size: 0.78rem; }
 
 .deck { display: none; min-height: 100%; }
 body.is-deck .deck { display: block; }

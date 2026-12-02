@@ -19,8 +19,8 @@
       id: "svar",
       kind: "results",
       title: "Hvem er i salen?",
-      polls: ["b1", "rolle", "kveld"],
-      notes: "Les høyt fordelingen og ikke døm. Dere som svarte E på hvor mye dere bruker AI: vi tar en prat i pausen."
+      polls: ["k2a", "k2b", "k2c"],
+      notes: "Les høyt fordelingen og ikke døm."
     },
     {
       id: "tittel",
