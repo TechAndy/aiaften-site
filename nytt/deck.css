@@ -190,6 +190,94 @@ body.is-deck .arrival { display: none; }
 .result-grid .track { height: 6px; }
 .result-grid .num { min-width: 4.4rem; font-size: 0.78rem; }
 
+.card-grid, .number-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 2vh;
+}
+
+.card-grid.cols-2, .number-grid { grid-template-columns: 1fr 1fr; }
+.number-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.news-card, .number-card {
+  margin: 0;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  border-radius: 16px;
+  padding: 0.9rem 1rem 1.05rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.card-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.news-card h3, .number-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.4vh, 1.45rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.news-card p, .number-card p { margin: 0; font-size: clamp(0.92rem, 1.8vh, 1.05rem); line-height: 1.35; color: var(--muted); }
+
+.number-card .big-num {
+  margin: 0.1rem 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3.6rem, 9vh, 5.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--gold-2);
+}
+
+.number-card .big-num .approx {
+  margin-right: 0.2em;
+  font-size: 0.42em;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+
+.number-card .num-unit {
+  margin: 0.2rem 0 0.55rem;
+  color: var(--gold);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.number-grid.cols-3 .big-num { font-size: clamp(2.5rem, 7vh, 4.2rem); }
+.number-grid.cols-3 .number-card { padding: 0.75rem 0.85rem 0.85rem; }
+
+h2 .joke { color: var(--gold-2); }
+h2 .joke-rest { color: var(--gold); font-weight: 500; }
+
+.story-line {
+  margin: 1.4vh 0 0;
+  max-width: 52em;
+  font-size: clamp(1.05rem, 2.25vh, 1.32rem);
+  line-height: 1.35;
+}
+
+.extra-line {
+  margin: 1vh 0 0;
+  max-width: 52em;
+  color: var(--muted);
+  font-size: clamp(0.92rem, 1.8vh, 1.05rem);
+  line-height: 1.35;
+}
+
+.quote-slide { text-align: center; }
+.quote-slide h2 { margin-inline: auto; max-width: 16em; font-size: clamp(2.4rem, 6vh, 4.2rem); }
+
+.poll-plain .bars { max-width: 920px; margin-top: 2.5vh; }
+
 .deck { display: none; min-height: 100%; }
 body.is-deck .deck { display: block; }
 
@@ -434,7 +522,7 @@ body:not(.is-deck) .nav-hit { display: none; }
 }
 
 @media (max-width: 900px) {
-  .partners, .poll, .meet, .result-grid { grid-template-columns: 1fr; }
+  .partners, .poll, .meet, .result-grid, .card-grid, .card-grid.cols-2, .number-grid, .number-grid.cols-3 { grid-template-columns: 1fr; }
   .sponsor-logo { height: 32px; }
   .sponsor-logo-tall { height: 58px; }
   .arrival .logo-wide { height: min(46vh, 420px); }
