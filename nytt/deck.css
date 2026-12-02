@@ -362,6 +362,7 @@ h2 .joke-rest { color: var(--gold); font-weight: 500; }
 .story-split .bullets li { font-size: clamp(0.98rem, 1.6vw, 1.9rem); line-height: 1.32; }
 .mini-charts { display: grid; gap: 0.15rem; }
 .mini-chart { display: block; width: 100%; height: 24vh; }
+.spark-chart { overflow: visible; }
 .mini-charts:not(:has(.mini-group:nth-child(2))) .mini-chart { height: 38vh; }
 .pair-chart { height: auto; }
 .mini-chart text { font-family: var(--sans); fill: var(--paper); }

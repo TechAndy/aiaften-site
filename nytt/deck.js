@@ -46,21 +46,6 @@
       notes: "1 800 milliarder er CNBCs anslag for utvannet markedsverdi, ikke regnet av oss. CNBC 19. november. Nvidia-kvartalet er deres eget resultat 17. november: 115,8 milliarder dollar, +103 %. Linjen er daglige sluttkurser for NVDA i november 2026 fra Yahoo Finance (query1.finance.yahoo.com, hentet 2. desember 2026, dollar). Første november-slutt 202,06 den 2. november, laveste 125,53 den 20. november, siste 152,55 den 30. november. Sluttkursen 30. oktober, 204,64, er ikke med."
     },
     {
-      id: "openrouter",
-      kind: "chart",
-      title: "For første gang i år: mer penger til Google enn til Claude",
-      image: "../assets/openrouter-google-claude.png",
-      alt: "OpenRouter-graf over andel av pengene til Google og Anthropic",
-      bullets: [
-        "På OpenRouter gikk 51,5 % av pengene til Google mot 48,5 % til Anthropic.",
-        "Grafen klatrer for hver Gemini-lansering. Neon var den som tippet den.",
-        "I oktober lå Google på 20–33 %. Uka før hadde Google også passert OpenAI i forbruk.",
-        "Men det var én dag, i en amerikansk helligdagshelg. Målt i tokens er Claude Opus fortsatt mest brukt av toppmodellene."
-      ],
-      sources: "Kilde: OpenRouter (x.com/OpenRouterAI) · openrouter.ai/rankings",
-      notes: "OpenRouter måler penger, ikke tokens. Det er første gang i år, og bare én kanal. 20–33 % i oktober er lest av grafen. At Google passerte OpenAI uka før, er OpenRouters egen melding 23. november."
-    },
-    {
       id: "tok-over",
       kind: "story",
       opener: true,
@@ -190,6 +175,21 @@
       ],
       sources: "Video: @teddyaisi på X",
       notes: "Tid og kostnad i videoen er forfatterens egne tall. Prompten står i posten 22. november. At Astra er blitt bedre på 3D og spill, er OpenAIs egen omtale 17. november."
+    },
+    {
+      id: "openrouter",
+      kind: "chart",
+      title: "For første gang i år: mer penger til Google enn til Claude",
+      image: "../assets/openrouter-google-claude.png",
+      alt: "OpenRouter-graf over andel av pengene til Google og Anthropic",
+      bullets: [
+        "På OpenRouter gikk 51,5 % av pengene til Google mot 48,5 % til Anthropic.",
+        "Grafen klatrer for hver Gemini-lansering. Neon var den som tippet den.",
+        "I oktober lå Google på 20–33 %. Uka før hadde Google også passert OpenAI i forbruk.",
+        "Men det var én dag, i en amerikansk helligdagshelg. Målt i tokens er Claude Opus fortsatt mest brukt av toppmodellene."
+      ],
+      sources: "Kilde: OpenRouter (x.com/OpenRouterAI) · openrouter.ai/rankings",
+      notes: "OpenRouter måler penger, ikke tokens. Det er første gang i år, og bare én kanal. 20–33 % i oktober er lest av grafen. At Google passerte OpenAI uka før, er OpenRouters egen melding 23. november."
     },
     {
       id: "ergo",
@@ -422,14 +422,14 @@
   function lineChart(viz) {
     var vals = viz.values;
     var w = 460;
-    var h = 168;
-    var left = 16;
-    var right = 16;
-    var top = 28;
-    var base = 140;
+    var h = 188;
+    var left = 58;
+    var right = 64;
+    var top = 36;
+    var base = 150;
     var min = Math.min.apply(null, vals);
     var max = Math.max.apply(null, vals);
-    var pad = (max - min) * 0.18;
+    var pad = (max - min) * 0.16;
     var y0 = min - pad;
     var y1 = max + pad;
     var innerW = w - left - right;
@@ -442,12 +442,14 @@
     var poly = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
     var minI = 0;
     vals.forEach(function (value, i) { if (value < vals[minI]) minI = i; });
-    var marks = [0, minI, vals.length - 1];
+    var lastI = vals.length - 1;
+    var marks = [0, minI, lastI];
     var labels = marks.map(function (i) {
       var p = pts[i];
-      var dy = i === minI ? 20 : -10;
+      var anchor = i === 0 ? "start" : (i === lastI ? "end" : "middle");
+      var dy = i === minI ? 22 : -12;
       return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#e4d2a8"></circle>' +
-        '<text class="bar-value" x="' + p.x.toFixed(1) + '" y="' + (p.y + dy).toFixed(1) + '" text-anchor="middle">' + esc(viz.labels[i]) + '</text>';
+        '<text class="bar-value" x="' + p.x.toFixed(1) + '" y="' + (p.y + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(viz.labels[i]) + '</text>';
     }).join("");
     return '<svg class="mini-chart spark-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' +
       '<polyline class="spark" pathLength="100" points="' + poly + '"></polyline>' +
