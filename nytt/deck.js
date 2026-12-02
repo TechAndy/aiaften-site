@@ -89,7 +89,7 @@
     {
       id: "carbon-fable",
       kind: "story",
-      title: "Tokenpris er ikke regningen",
+      title: "Fable, Carbon og Astra: lik pris, ulik regning",
       bullets: [
         "Fable 5.2 er smartest: 65 mot 62 for GPT-6.2 Astra og 60 for Gemini 4 Carbon.",
         "Fable og Astra har samme tokenpris (8 / 40 dollar), men Astra bruker 5,5 ganger færre tokens og koster 2,07 mot 9,08 dollar per oppgave.",
