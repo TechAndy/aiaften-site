@@ -19,7 +19,7 @@
       id: "svar",
       kind: "results",
       title: "Hvem er i salen?",
-      polls: ["k2a", "k2b", "k2c"],
+      polls: ["k3a", "k2b", "k2c"],
       notes: "Les høyt fordelingen og ikke døm."
     },
     {

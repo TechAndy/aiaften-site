@@ -1,14 +1,15 @@
-/* Åpningsspørsmål k2a–k2c. Nye id-er, så gamle teststemmer på b1/rolle/kveld ikke teller. B2–B6 er uendret. */
-window.AIAFTEN_SURVEY = ["k2a", "k2b", "k2c"];
+/* Åpningsspørsmål k3a, k2b, k2c. k3a er nytt, så eldre teststemmer på k2a ikke teller. */
+window.AIAFTEN_SURVEY = ["k3a", "k2b", "k2c"];
 window.AIAFTEN_QUESTIONS = [
   {
-    id: "k2a",
+    id: "k3a",
     q: "Hvor er du med AI i dag?",
     options: [
       { id: "A", label: "Ikke startet ennå" },
       { id: "B", label: "Tester litt" },
-      { id: "C", label: "Bruker det fast" },
-      { id: "D", label: "Kunne ikke klart meg uten" }
+      { id: "C", label: "Bruker det noen ganger i uka" },
+      { id: "D", label: "Bruker det daglig" },
+      { id: "E", label: "Kunne ikke klart meg uten" }
     ]
   },
   {

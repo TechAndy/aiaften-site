@@ -5,7 +5,7 @@
   var options = document.getElementById("options");
   var params = new URLSearchParams(location.search);
   var single = params.get("q") || "";
-  var survey = window.AIAFTEN_SURVEY || ["k2a", "k2b", "k2c"];
+  var survey = window.AIAFTEN_SURVEY || ["k3a", "k2b", "k2c"];
   var queue = single && poll.question(single) ? [single] : survey.slice();
   var step = 0;
   var sending = false;
