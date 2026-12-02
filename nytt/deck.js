@@ -23,192 +23,196 @@
       notes: "Les høyt fordelingen og ikke døm."
     },
     {
-      id: "tittel",
-      kind: "title",
-      title: "Månedens AI-nytt",
-      date: "1. november – 2. desember 2026",
-      note: "Kilder på hver slide.",
-      notes: "Nå tar vi det som har skjedd den siste måneden. Jeg har plukket ut det som betyr noe for dere, uansett om dere jobber i bank, regnskap, industri eller det offentlige."
-    },
-    {
-      id: "dots",
+      id: "markedet",
       kind: "story",
-      eyebrow: "2. desember",
-      title: "Dots kommer til ChatGPT Plus",
+      titleBefore: "Markedet: en ",
+      joke: "UTRO",
+      jokeRest: "(lig)",
+      titleAfter: " måned",
+      title: "Markedet: en UTRO(lig) måned",
       bullets: [
-        "2.12: OpenAI tar «dots» med i ChatGPT Plus ($20 i måneden). Før var de i Pro (fra $100) og dyrere planer.",
-        "Dots er proaktive assistenter med egen datamaskin i skyen. De kobles til e-post, kalender og Disk, jobber videre mellom samtalene og sier fra før du spør. Viktige handlinger må du godkjenne.",
-        "Norge og resten av EØS, Storbritannia og Sveits får dem samtidig. I ChatGPT Enterprise er de slått på som standard."
+        "Anthropic, selskapet bak Claude, gikk på børs som ANT: 83 dollar per aksje, +17 % første dag.",
+        "Største børsnotering noensinne ifølge CNBC: verdsatt til rundt 1\u00A0800 milliarder dollar etter første dag.",
+        "Nvidia: rekordomsetning, toppsjefen gikk og kom tilbake, og aksjen falt 25 % på en måned. Største dagsfall 14 %, største hopp 31 %.",
+        "Omsetningen i kvartalet: 115,8 milliarder dollar, dobbelt så mye som året før (+103 %)."
       ],
-      take: "Spør IT i morgen hva som er slått på hos dere.",
-      sources: "Kilder: OpenAI, 2.12.2026 · The Verge, 2.12.2026",
-      notes: "Denne kom i dag, så dere hører den først her. OpenAI har noe som heter dots. Det er en assistent som ikke bare svarer når du spør, men som får sin egen datamaskin i skyen, kobler seg til e-posten, kalenderen og filene dine, og jobber videre selv. Den kan følge opp ting du har lovet, si fra når en sak har gått stille, og lage et utkast. Viktige ting må du godkjenne først. Nytt i dag: prisen. Dette kostet fra rundt hundre dollar i måneden. Nå er det med i Plus til tjue, og Norge og EØS er med fra start. Og så noe for ledere og IT: OpenAI skriver at dots er slått på som standard i ChatGPT Enterprise. De som har det, kan prøve uten ekstra kostnad til 13. januar, så begynner fakturering 14. januar. Spørsmålet er ikke bare om vi skal bruke dette, men hvem hos oss som allerede har det, og hva det får lov til å koble seg til. Husk: utrullingen er gradvis, så ikke lov at salen har det i kveld. Stian tar historien."
+      sources: "Kilde: anthropic.com · Nasdaq · CNBC · Yahoo Finance · investor.nvidia.com",
+      notes: "1 800 milliarder er CNBCs anslag for utvannet markedsverdi, ikke regnet av oss. CNBC 19. november. Nvidia-kvartalet er deres eget resultat 17. november: 115,8 milliarder dollar, +103 %."
     },
     {
-      id: "b2",
-      kind: "poll",
-      poll: "b2",
-      eyebrow: "Barometer",
-      title: "B2",
-      cut: "Kutt nr. 5",
-      notes: "Kutt nr. 5. Se der. Den dagen vi svarer D, har noe endret seg. Husk fordelingen. Vi tar den opp i panelet."
+      id: "openrouter",
+      kind: "chart",
+      title: "For første gang i år: mer penger til Google enn til Claude",
+      image: "../assets/openrouter-google-claude.png",
+      alt: "OpenRouter-graf over andel av pengene til Google og Anthropic",
+      bullets: [
+        "På OpenRouter gikk 51,5 % av pengene til Google mot 48,5 % til Anthropic.",
+        "Grafen klatrer for hver Gemini-lansering. Neon var den som tippet den.",
+        "I oktober lå Google på 20–33 %. Uka før hadde Google også passert OpenAI i forbruk.",
+        "Men det var én dag, i en amerikansk helligdagshelg. Målt i tokens er Claude Opus fortsatt mest brukt av toppmodellene."
+      ],
+      sources: "Kilde: OpenRouter (x.com/OpenRouterAI) · openrouter.ai/rankings",
+      notes: "OpenRouter måler penger, ikke tokens. Det er første gang i år, og bare én kanal. 20–33 % i oktober er lest av grafen. At Google passerte OpenAI uka før, er OpenRouters egen melding 23. november."
     },
     {
-      id: "modeller",
+      id: "tok-over",
       kind: "story",
-      eyebrow: "November",
-      title: "Modellene i november",
-      cut: "Kan forkortes",
+      opener: true,
+      title: "Månedens AI-nytt: modellene tok over",
       bullets: [
-        "9.11 · Anthropic Claude Fable 5.2 / Mythos 5.2. Opptil 30 % raskere enn 5.1 (ifølge Anthropic) og 20 % billigere (ifølge CNBC). $8 / $40 per million tokens.",
-        "17.11 · OpenAI GPT-6.2 Astra og Sol. Astra-prisen i API er 20 % lavere enn forrige Astra (OpenAI). Regnskapsselskapet Basis sier tiden på langvarig regnskapsarbeid falt 50 % (kundeutsagn på OpenAIs side).",
-        "18.11 · Google Gemini 4 Neon. 1 million tokens kontekst, $3 / $15. Google sier selv at den ligger øverst på tester for skatt og juridisk research."
+        "Nye modeller fra Google, Anthropic og OpenAI, og en gratis gigantmodell fra Amazon.",
+        "Tre spørsmål i kveld: Hva kan de nye? Hva koster de? Hvordan velger du riktig?"
       ],
-      take: "Prisen per oppgave faller hver måned. Bygg rutinene slik at du kan bytte modell.",
-      sources: "Kilder: Anthropic, 9.11.2026 · CNBC, 9.11.2026 · OpenAI, 17.11.2026 · Google, 18.11.2026",
-      notes: "Kutt nr. 6 er å forkorte denne til ett minutt. Modellene, kort. Tre lanseringer på ti dager. 9. november kom Anthropic med en ny versjon av sin sterkeste modell, Fable 5.2. 17. november kom OpenAI med GPT-6.2, og 18. november kom Google med Gemini 4 Neon. Alle tre ble solgt på det samme: mer for pengene. OpenAI sier at Astra ble tjue prosent billigere, og CNBC skriver tjue prosent billigere for Anthropics nye modell. Og siden vi har folk fra regnskap her: OpenAI siterer et regnskapsselskap som sier at tiden på langvarig regnskapsarbeid falt femti prosent. Det er kundens eget utsagn, så ta det med en klype salt. Poenget er at modellene byttes ut hver måned, og prisen går ned. Ikke bygg rutinene deres rundt én modell."
+      notes: "Åpner resten av segmentet. Tre spørsmål: hva de kan, hva de koster, og hvordan du velger."
     },
     {
-      id: "agenter",
-      kind: "story",
-      eyebrow: "November",
-      title: "Agentene begynner å handle og betale",
-      cut: "Kutt nr. 3",
-      bullets: [
-        "13.11 · ChatGPT Wallet: agenten betaler uten å se kortnummeret. Du godkjenner hvert kjøp med Face ID eller fingeravtrykk. Bygget sammen med American Express, Chase, Mastercard og Visa. Foreløpig kun Pro-brukere i USA.",
-        "27.11 · Black Friday: den travleste dagen så langt for KI-agenter som handler. Stripe: +36 % transaksjonsvolum over forrige rekord, og én av tre brukte en agent for første gang. Stripe oppgir ikke absolutte tall, så volumet er trolig fortsatt lavt."
+      id: "tidslinje",
+      kind: "timeline",
+      title: "Modellstorm: 8 nye språkmodeller på 10 dager",
+      days: [
+        { label: "Dag 1", items: [
+          { vendor: "anthropic", name: "Claude Fable 5.2" },
+          { vendor: "anthropic", name: "Claude Mythos 5.2", tag: "kun for godkjente" }
+        ] },
+        { label: "Dag 2", items: [{ vendor: "google", name: "Gemini 4 Carbon" }] },
+        { label: "Dag 3", items: [{ vendor: "google", name: "Gemini Decision 1" }] },
+        { label: "Dag 4", items: [{ vendor: "google", name: "Gemini 4 Hydrogen" }] },
+        { label: "Dag 5", items: [] },
+        { label: "Dag 6", items: [] },
+        { label: "Dag 7", items: [] },
+        { label: "Dag 8", items: [] },
+        { label: "Dag 9", items: [
+          { vendor: "openai", name: "GPT-6.2 Astra" },
+          { vendor: "openai", name: "GPT-6.2 Sol" }
+        ] },
+        { label: "Dag 10", items: [{ vendor: "google", name: "Gemini 4 Neon" }] }
       ],
-      take: "Kunden din kan snart være en agent. Betalingssystemer må lære å skille ekte agentkjøp fra svindel.",
-      sources: "Kilder: OpenAI, 13.11.2026 · The Decoder, 29.11.2026",
-      notes: "Kutt nr. 3, hele sliden. Hvis en agent kan jobbe på egen hånd, kan den også handle på egen hånd. 13. november lanserte OpenAI en lommebok for agenter. Agenten betaler uten å se kortnummeret ditt, og du godkjenner hvert kjøp med ansiktet eller fingeravtrykket. Bygget sammen med Amex, Mastercard og Visa. Foreløpig bare i USA. På Black Friday var det ifølge Stripe den travleste dagen så langt for agenthandel: trettiseks prosent over forrige rekord, og én av tre brukte en agent for første gang. Men Stripe oppgir ingen absolutte tall, så dette er sannsynligvis fortsatt lite. OpenAI skriver selv at nettsteder og betalingssystemer må passe på at de ikke blokkerer ekte agentkjøp ved en feil. For dere som jobber med betaling: hvordan skiller du en agent som handler for en kunde fra en bot som svindler?"
+      under: "Hele måneden: rundt 15 nye modeller fra de tre, når bilde-, tale- og videomodeller regnes med.",
+      bullets: [
+        "Gemini Decision 1 skriver ikke tekst. Den svarer på opptil 1\u00A0000 ja/nei-spørsmål om ett dokument i ett kall, på et kvart sekund.",
+        "Hydrogen gikk rett inn i Google Søk for alle brukere."
+      ],
+      sources: "Kilde: blog.google · anthropic.com · openai.com",
+      notes: "Decision 1: opptil 1 000 spørsmål på 150–250 millisekunder, Google 11. november. Hydrogen i Søk for alle, Google 12. november."
     },
     {
-      id: "chatgpt",
+      id: "carbon-fable",
       kind: "story",
-      eyebrow: "November",
-      title: "Finnes dere i ChatGPT?",
-      cut: "Kutt nr. 4",
+      title: "Carbon mot Fable: halv pris, ikke halv regning",
       bullets: [
-        "10.11 · OpenAI «Businesses in ChatGPT» (beta): bedrifter kan kreve sin egen profil, rette informasjon og se hvor ofte de nevnes og får klikk.",
-        "19.11: utvidet til virksomheter utenfor USA. Eventuelle «Business Agents» som svarer kunder gjelder nettbutikker og nettjenester.",
-        "OpenAI sier ChatGPT brukes av 1,2 milliarder mennesker i uken. Ifølge OpenAI (via The Neuron, 4.11) tilsvarer ChatGPTs søkespørsmål nå ca. 20 % av Googles søkevolum."
+        "Fable 5.2 er smartest: 65 mot 60 i uavhengig test.",
+        "Carbon koster halvparten per token (4/20 mot 8/40 dollar), men bruker flere tokens. Per oppgave: 7,76 mot 9,08 dollar.",
+        "Fable vinner på koding og kunnskap. Carbon vinner på automatisering og forstår også tale og video.",
+        "Fable er raskere: 108 mot 58 tokens i sekundet, og 15 mot 36 minutter per testoppgave.",
+        "Google doblet Carbon-prisen da introprisen gikk ut: fra 2/10 til 4/20 dollar."
       ],
-      take: "Søk deres egen virksomhet opp i ChatGPT i kveld. Stemmer det som står der?",
-      sources: "Kilder: OpenAI, 10.11.2026 (oppdatert 19.11) · The Neuron, 4.11.2026",
-      notes: "Kutt nr. 4. En enkel ting dere kan gjøre i kveld. OpenAI har åpnet en egen tjeneste der bedrifter kan kreve sin profil i ChatGPT, rette opp feil og se hvor ofte de blir nevnt. Fra 19. november gjelder det virksomheter utenfor USA. Poenget er at kundene deres kanskje allerede spør ChatGPT om dere. OpenAI skriver at 1,2 milliarder bruker det hver uke. Ta mobilen og spør om deres egen virksomhet. Stemmer det som står?"
+      sources: "Kilde: artificialanalysis.ai · blog.google · ai.google.dev · anthropic.com",
+      notes: "Fart og tid er målinger som varierer fra dag til dag. Fable og Carbon er begge målt på high. Tallene er hentet 2. desember. Prisdoblingen fra 2/10 til 4/20 er Googles egen endring da introprisen gikk ut."
+    },
+    {
+      id: "video",
+      kind: "video",
+      title: "Se forskjellen: samme prompt, to modeller",
+      src: "../assets/media/teddyaisi-astra-vs-neon-barokkbibliotek.mp4",
+      lines: [
+        "Én beskrivelse, ren kode, ingen 3D-program. Øverst GPT-6.2 Astra, nederst Gemini 4 Neon.",
+        "Astra: 1 t 5 min og 9,44 dollar. Neon: 1 t 19 min og 10,85 dollar (forfatterens egne tall).",
+        "Prompten: en 20 sekunders vandring gjennom et barokkbibliotek, skrevet i Three.js. Det er vanlig nettside-kode.",
+        "OpenAI fremhever selv 3D og spill som noe GPT-6.2 Astra har blitt bedre på."
+      ],
+      sources: "Video: @teddyaisi på X",
+      notes: "Tid og kostnad i videoen er forfatterens egne tall. Prompten står i posten 22. november. At Astra er blitt bedre på 3D og spill, er OpenAIs egen omtale 17. november."
+    },
+    {
+      id: "ergo",
+      kind: "story",
+      title: "Amazon Ergo: en gratis gigant",
+      bullets: [
+        "1,1 billioner parametere, men bruker bare 55 milliarder om gangen. Det gjør den rask og billig å kjøre.",
+        "Gratis å laste ned og bruke kommersielt under Amazons egen lisens. Kan kjøres på egne maskiner, så dataene ikke forlater huset.",
+        "På kode slår den fjorårets toppmodeller, men ligger bak dagens (Amazons egne tester).",
+        "Leies den hos Amazon, koster den 1/3 dollar per million tokens: en åttendedel av Fable 5.2 på input.",
+        "Leser 1 million tokens om gangen, og virker rett inn i kodeverktøy som Claude Code og Codex."
+      ],
+      sources: "Kilde: aboutamazon.com · VentureBeat",
+      notes: "Kodetestene er Amazons egne. «En åttendedel» er regnet her: 1 dollar mot 8 dollar per million input-tokens. Pris, kontekst og kodeverktøy er fra Amazon 1. desember."
+    },
+    {
+      id: "opus-hydrogen",
+      kind: "story",
+      title: "Opus mot Hydrogen: toppklasse mot hverdagsmodell",
+      bullets: [
+        "Opus 5.5 er smartest: 59 mot 54, best på koding og lange oppgaver.",
+        "Hydrogen på høyeste nivå slår Opus på vanlig nivå (54 mot 52), og koster mindre per oppgave (3,16 mot 3,46 dollar).",
+        "Rettferdige par: Opus mot Carbon er dødt løp (59 mot 60, samme pris). Sonnet 5.5 mot Hydrogen er nesten likt (55 mot 54), men Hydrogen koster en tredjedel per oppgave.",
+        "Hydrogen skriver rundt 50 % raskere: 162 mot 115 tokens i sekundet. Den tar også inn tale og video, Opus bare tekst og bilde.",
+        "Google: Hydrogen finner på fem ganger sjeldnere enn forgjengeren."
+      ],
+      sources: "Kilde: artificialanalysis.ai · blog.google",
+      notes: "Fart og tid varierer fra dag til dag. Hydrogen er målt på xhigh, Opus på max. «Fem ganger sjeldnere» er Googles eget internt målte tall, mot Gemini 3.8 Flash."
+    },
+    {
+      id: "oppgave",
+      kind: "story",
+      title: "Hva koster én oppgave?",
+      bullets: [
+        "Oppgave: les 35–40 sider og skriv et sammendrag.",
+        "Toppmodell ca. 60 cent. Mellomklasse ca. 15 cent. Minste modell under 1 cent.",
+        "Nesten 100 ganger forskjell for samme jobb.",
+        "Tenking koster: modellenes «tenketokens» faktureres som output, den dyreste delen.",
+        "Prisfallet er størst nederst: Claude Haiku 5.5 koster en tidel av forgjengeren."
+      ],
+      sources: "Kilde: regnet ut fra offisielle listepriser · ai.google.dev · platform.claude.com",
+      notes: "Kostnadstallene er listepris uten caching og uten tenketokens. Reell pris kan bli høyere. Haiku 5.5 er 0,10/0,50 dollar mot 1/5 for forgjengeren, hentet 2. desember."
     },
     {
       id: "norge",
       kind: "story",
-      eyebrow: "Norge",
-      title: "Norge: bruker mye, måler lite",
+      title: "Norge og din hverdag",
       bullets: [
-        "17.11 · BearingPoint: Bare 5 % av norske virksomheter sier KI er fullt integrert (globalt 11 %). Men 57 % av dem som har tatt det i bruk, melder om både høyere inntekter og lavere kostnader. 65 % anslår at KI allerede har frigjort kapasitet tilsvarende minst 10 % av arbeidsstyrken. (40 norske toppledere svarte.)",
-        "19.11 · kode24: 31 millioner kroner har ansatte i fem offentlige aktører brukt på KI hittil i år. Nav har 4 000 ansatte på M365 Copilot, og i en pilot sier 70 % at de sparer minst én time i uka (egne anslag). Ingen av etatene har tall på samlet effekt.",
-        "25.11 · Staten: 86 % av statlige virksomheter bruker generativ KI i HR-arbeidet (75 % våren 2025). Åtte av ti har startet opplæring."
+        "Bare 5 % av norske virksomheter sier AI er fullt tatt i bruk (BearingPoint, 40 toppledere).",
+        "Globalt er tallet 11 %, og 57 % av dem som har tatt AI i bruk, melder både høyere inntekter og lavere kostnader.",
+        "Fem offentlige aktører har brukt 31 millioner kroner på AI, men ingen vet nøyaktig effekt. Nav har 4 000 brukere på Copilot.",
+        "Regjeringen innfører en lisensordning for nye datasentre, for å styre kraftbruken."
       ],
-      take: "Vi bruker KI mye. Vi måler det lite.",
-      sources: "Kilder: BearingPoint, 17.11.2026 · kode24, 19.11.2026 · Regjeringen, 25.11.2026",
-      notes: "Si «ifølge kode24» om Nav-tallene, ikke «Nav har», og la ham fra NAV kommentere hvis han vil. Så til oss. BearingPoint la frem en undersøkelse 17. november. Bare fem prosent av norske virksomheter sier at KI er fullt integrert i driften, mot elleve globalt. Men blant dem som har tatt det i bruk, sier 57 prosent at de både har fått høyere inntekter og lavere kostnader. Vær oppmerksom på at bare førti norske toppledere svarte, og at BearingPoint har laget undersøkelsen selv. kode24 spurte fem offentlige aktører, og de har til sammen brukt 31 millioner kroner på KI i år. Nav har 4 000 ansatte på Copilot, og i en pilot sier sytti prosent at de sparer minst én time i uka. Det er deres egne anslag, og kode24 skriver at ingen av etatene har tall på samlet effekt. Staten ellers: 86 prosent bruker KI i HR-arbeidet. Poenget er ikke at noen gjør noe galt. Poenget er at vi bruker det mye og måler det lite. Så jeg vil gjerne spørre dere."
+      sources: "Kilde: BearingPoint · kode24 · regjeringen.no",
+      notes: "Si «ifølge kode24» om Nav-tallet."
     },
     {
-      id: "b3",
-      kind: "poll",
-      poll: "b3",
-      eyebrow: "Barometer",
-      title: "B3",
-      notes: "Se på den. Hvis flertallet svarer B eller C, er dere i godt selskap med flere store offentlige etater."
-    },
-    {
-      id: "penger",
-      kind: "story",
-      eyebrow: "November",
-      title: "Pengene bak AI",
-      cut: "Kutt nr. 2",
-      bullets: [
-        "18.–19.11 · Anthropic børsnotert: 980 millioner aksjer til $83 (ca. $81 mrd), handel på Nasdaq fra 19.11 (Anthropics pressemelding). Innen en uke var aksjen under tegningskurs (ifølge Fladgate).",
-        "26.11 · Bank of England: Det skal utstedes mer enn $305 mrd i hyperscaler-obligasjoner i 2026 (ca. 8 % av global investment grade-utstedelse). Finansieringen er «stadig mer kompleks, sirkulær og ugjennomsiktig», og samlet eksponering er «litt over $4 billioner»."
+      id: "agenter",
+      kind: "table",
+      title: "Agentene som gjør jobben, ikke bare svarer",
+      columns: ["Agent", "Fra", "Hva den gjør", "I Norge"],
+      rows: [
+        { cells: ["Dots", "OpenAI (ChatGPT Plus)", "Følger med på e-post, regninger og avtaler, spør før den handler"], here: true },
+        { cells: ["Grok Bot", "xAI", "AI-kolleger med egen datamaskin i skyen som logger inn i verktøyene dine. Cursor velger modellen for hver jobb"], here: true },
+        { cells: ["Tasks i Gemini", "Google", "Bytt fra Chat til Task, så gjør Gemini jobben i bakgrunnen. I USA ringer den også bedrifter og betaler"], here: false },
+        { cells: ["Claude Duet", "Anthropic", "Egen app der Claude jobber i appene dine og spør før den sender, betaler eller sletter"], here: false },
+        { cells: ["Muse", "Meta", "Personlig agent i egen app og WhatsApp. Booker, fyller ut skjemaer, forhandler"], here: false }
       ],
-      take: "Verktøyene vi bruker, er bygget med enorme summer. Prisene du betaler i dag, er ikke gitt.",
-      sources: "Kilder: Anthropic, 18.11.2026 · Fladgate · Bank of England, 26.11.2026",
-      notes: "Kutt nr. 2, hele sliden, sammen med B4. For dem som er opptatt av tall: Anthropic, selskapet bak Claude, gikk på børs 19. november. Tegningskurs 83 dollar, omtrent 81 milliarder dollar, og ifølge et britisk advokatfirma lå aksjen under tegningskursen innen en uke. 26. november skrev Bank of England i sin stabilitetsrapport at finansieringen av AI er blitt stadig mer kompleks, sirkulær og ugjennomsiktig, og at det samlede omfanget for hyperscalerne er litt over fire billioner dollar. Det betyr ikke at noe skal gå galt. Det betyr at prisene vi ser i dag, er satt av noen som bruker svært store summer, og at de kan endre seg. Bruk «omtrent 81 milliarder». Kursen under tegningskurs bør sjekkes rett før hvis den sies."
+      line: "Agentene finnes, men flere av dem er ikke slått på for norske brukere ennå.",
+      sources: "Kilde: openai.com · grok.com · blog.google · claude.com · about.fb.com",
+      notes: "Bare Dots og Grok Bot er på i Norge nå. Tasks, Duet og Muse finnes, men er ikke slått på for norske brukere ennå."
     },
     {
-      id: "b4",
-      kind: "poll",
-      poll: "b4",
-      eyebrow: "Barometer",
-      title: "B4",
-      cut: "Valgfri",
-      notes: "Valgfri, omtrent 0:45, og ikke med i tidsbudsjettet. Hører til pengesliden. Kutt nr. 2 sammen med den."
-    },
-    {
-      id: "riemann",
-      kind: "story",
-      eyebrow: "20.–21. november",
-      title: "Kul sak: et 167 år gammelt matematikkproblem",
-      cut: "Kutt nr. 1",
-      bullets: [
-        "20.11: Anthropic-matematikeren Levent Alpöge sier at han, med hjelp fra Claude, har bevist Riemann-hypotesen (fra 1859, om hvordan primtallene er fordelt).",
-        "21.11: Beviset er 17 millioner linjer kode i språket Lean. Lean FRO og Mathlib Initiative har sjekket det og har «full tillit» til at det er riktig.",
-        "NTNU-professor Kristian Seip (NRK): «Jeg tror det er vanskelig å se for seg at en matematisk nyhet har vært større enn dette de siste 150 årene.»"
-      ],
-      take: "Det som gjorde det troverdig, var at en maskin kunne sjekke det. Gi KI noe den kan sjekkes mot.",
-      sources: "Kilder: Lean-fellesskapet, 21.11.2026 · The Guardian, 21.11.2026 · NRK, 20.11.2026",
-      notes: "Kutt nr. 1, sammen med brillesliden. En kul sak. 20. november sa en matematiker hos Anthropic at han med hjelp fra Claude har bevist Riemann-hypotesen, et av de mest kjente uløste problemene i matematikken. Beviset er skrevet i et språk en datamaskin kan sjekke, og to uavhengige miljøer sier de har full tillit til at det er riktig. Seip ved NTNU sa til NRK at det er vanskelig å se for seg at en matematisk nyhet har vært større de siste hundre og femti årene. Det jeg liker, er hvorfor det er troverdig: ikke fordi en KI sa det, men fordi andre kunne sjekke det. Si «sjekket av Lean-miljøene». Bruk 150 år, ikke 200."
-    },
-    {
-      id: "briller",
-      kind: "story",
-      eyebrow: "20. november · Tønsberg",
-      title: "Lokalt: KI-briller forbudt i Tønsberg-skolene",
-      cut: "Kutt nr. 1",
-      bullets: [
-        "20.11: Tønsberg kommunes utvalg for oppvekst og læring forbyr, enstemmig og midlertidig, KI-briller (briller med kamera, mikrofon og KI) i skoler og barnehager.",
-        "Forbudet gjelder også ansatte, foresatte og andre som er der, og har trådt i kraft. Nytt reglement våren 2027."
-      ],
-      take: "Har dere en regel for briller og opptak i møter og kundesamtaler?",
-      sources: "Kilde: Tønsberg kommune, 20.11.2026",
-      notes: "Kutt nr. 1, sammen med Riemann. Og en lokal sak. Tønsberg kommune har innført et midlertidig forbud mot KI-briller i skoler og barnehager. Utvalgsleder sa at barn og unge skal kunne være trygge på at de ikke blir filmet uten å vite om det. Vedtaket var enstemmig og gjelder også ansatte og foresatte. Spørsmålet til dere: har dere en regel for hva som skjer hvis noen kommer til et møte med briller som kan ta opp alt?"
-    },
-    {
-      id: "slutt",
+      id: "tre-ting",
       kind: "close",
-      eyebrow: "Avslutning",
-      title: "Måneden i én setning",
-      lead: "Assistentene fikk egen datamaskin, ble billigere og lærte å betale.",
-      stepsTitle: "Tre ting å gjøre i morgen",
+      title: "Tre ting du tar med deg",
       steps: [
-        "Spør IT hva som er slått på av KI-assistenter hos dere.",
-        "Søk opp virksomheten deres i ChatGPT.",
-        "Bestem hvordan dere måler hva KI gir dere tilbake."
+        "Velg modell etter oppgave. Mellomklassen holder for det meste.",
+        "Test én ekte arbeidsoppgave på to modeller i morgen og sammenlign.",
+        "Vit hvor dataene deres går, og om åpne modeller er et alternativ."
       ],
-      closing: "Pause til 19:45. Så Stian Mundal: AI-året 2026.",
-      notes: "Hvis jeg skal samle måneden: kraftigere og billigere. Stian tar den tredje delen etter pausen. Tre ting dere kan gjøre i morgen: spør IT hva som er slått på, søk opp virksomheten deres i ChatGPT, og bestem hvordan dere måler hva det gir tilbake."
-    },
-    {
-      id: "b5",
-      kind: "poll",
-      poll: "b5",
-      eyebrow: "Barometer",
-      title: "B5",
-      notes: "Og siden vi har fått kjent dere litt: se hva dere svarte nå. Det tar vi med oss inn i panelet. Dere ser det igjen kl. 20:30. Pause til 19.45. Sitt senest 19.43. Lagre skjermbilde av resultatene til panelet (B1, B2, B3, B5)."
-    },
-    {
-      id: "b6",
-      kind: "poll",
-      poll: "b6",
-      eyebrow: "Barometer",
-      title: "B6",
-      cut: "Reserve",
-      notes: "Reserve til panelet kl. 20.30. Ikke del av segmentet 19.15. Neste slide er bakgrunnen som kan ligge ute mens panelet sitter."
+      closing: "Pause til 19:45.",
+      notes: "Les de tre punktene. Pause til 19.45."
     },
     {
       id: "panel",
       kind: "panel",
       title: "Panelet",
-      notes: "La denne ligge mens panelet sitter. Den viser bare logoen og «Hva kommer i 2027?». B6 er sliden før, om dere vil spørre salen."
+      notes: "La denne ligge mens panelet sitter. Den viser bare logoen og «Hva kommer i 2027?»."
     }
+
   ];
 
   var deck = document.getElementById("deck");
@@ -231,9 +235,44 @@
 
   function question(id) { return poll.question(id); }
 
+  function titleHtml(slide) {
+    if (!slide.joke) return esc(slide.title);
+    return esc(slide.titleBefore) + '<span class="joke">' + esc(slide.joke) + '</span><span class="joke-rest">' + esc(slide.jokeRest) + '</span>' + esc(slide.titleAfter);
+  }
+
+  function foot(slide) {
+    var take = slide.take ? '<p class="take"><strong>Lærdom</strong> ' + esc(slide.take) + '</p>' : "";
+    var src = slide.sources ? '<p class="sources">' + esc(slide.sources) + '</p>' : "";
+    return take + src;
+  }
+
   function slideHtml(slide) {
     if (slide.kind === "title") {
-      return '<div class="slide-inner title-block"><img class="logo-wide" src="../ai-aften-cover.svg" alt="AI:Aften Tønsberg" width="1920" height="1080"><h2>' + esc(slide.title) + '</h2><p class="title-date">' + esc(slide.date) + '</p><p class="title-note">' + esc(slide.note) + '</p></div>';
+      return '<div class="slide-inner title-block"><h2>' + esc(slide.title) + '</h2><p class="title-date">' + esc(slide.lines) + '</p><p class="title-note">' + esc(slide.note) + '</p></div>';
+    }
+    if (slide.kind === "cards") {
+      var cards = slide.cards.map(function (card) {
+        return '<article class="news-card"><p class="card-kicker">' + esc(card.kicker) + '</p><h3>' + esc(card.title) + '</h3><p>' + esc(card.text) + '</p></article>';
+      }).join("");
+      var cols = slide.cards.length === 2 ? " cols-2" : "";
+      return '<div class="slide-inner"><h2>' + esc(slide.title) + '</h2><div class="card-grid' + cols + '">' + cards + '</div><p class="take"><strong>Hva betyr det for deg</strong> ' + esc(slide.take) + '</p><p class="sources">' + esc(slide.sources) + '</p></div>';
+    }
+    if (slide.kind === "numbers") {
+      var nums = slide.numbers.map(function (item) {
+        var prefix = item.prefix ? '<span class="approx">' + esc(item.prefix) + '</span>' : "";
+        var blurb = item.text ? '<p>' + esc(item.text) + '</p>' : "";
+        return '<article class="number-card"><p class="card-kicker">' + esc(item.kicker) + '</p><p class="big-num">' + prefix + esc(item.figure) + '</p><p class="num-unit">' + esc(item.unit) + '</p>' + blurb + '</article>';
+      }).join("");
+      var wide = slide.numbers.length >= 3 ? " cols-3" : "";
+      var title = slide.joke
+        ? esc(slide.titleBefore) + '<span class="joke">' + esc(slide.joke) + '</span><span class="joke-rest">' + esc(slide.jokeRest) + '</span>' + esc(slide.titleAfter)
+        : esc(slide.title);
+      var lines = (slide.lines || []).map(function (line) { return '<p class="story-line">' + esc(line) + '</p>'; }).join("");
+      var extra = slide.extra ? '<p class="extra-line">' + esc(slide.extra) + '</p>' : "";
+      return '<div class="slide-inner"><h2>' + title + '</h2><div class="number-grid' + wide + '">' + nums + '</div>' + lines + extra + '<p class="take"><strong>Hva betyr det for deg</strong> ' + esc(slide.take) + '</p><p class="sources">' + esc(slide.sources) + '</p></div>';
+    }
+    if (slide.kind === "quote") {
+      return '<div class="slide-inner quote-slide"><p class="eyebrow">Hva betyr det for deg</p><h2>' + esc(slide.line) + '</h2></div>';
     }
     if (slide.kind === "panel") {
       return '<div class="slide-inner panel-card"><img class="logo-wide" src="../ai-aften-cover.svg" alt="AI:Aften Tønsberg" width="1920" height="1080"><h2 class="panel-title">Hva kommer i 2027?</h2></div>';
@@ -251,14 +290,51 @@
     }
     if (slide.kind === "poll") {
       var q = question(slide.poll);
-      return '<div class="slide-inner"><p class="eyebrow">' + esc(slide.eyebrow) + '</p><h2>' + esc(q.q) + '</h2><div class="poll"><div class="qr-card"><canvas class="qr" width="320" height="320" aria-label="QR-kode til avstemning"></canvas><p>aiaften.no/stem</p></div><div class="bars" data-poll="' + esc(slide.poll) + '"></div></div><p class="hint" data-poll-hint></p></div>';
+      return '<div class="slide-inner poll-plain"><p class="eyebrow">' + esc(slide.eyebrow) + '</p><h2>' + esc(q.q) + '</h2><div class="bars" data-poll="' + esc(slide.poll) + '"></div><p class="hint">Svar på aiaften.no/stem. Hold siden åpen.</p></div>';
     }
     if (slide.kind === "close") {
       var steps = slide.steps.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
-      return '<div class="slide-inner"><p class="eyebrow">' + esc(slide.eyebrow) + '</p><h2>' + esc(slide.title) + '</h2><p class="take"><strong>' + esc(slide.lead) + '</strong></p><p class="eyebrow" style="margin-top:2vh">' + esc(slide.stepsTitle) + '</p><ol class="steps">' + steps + '</ol><p class="closing-line">' + esc(slide.closing) + '</p></div>';
+      var eye = slide.eyebrow ? '<p class="eyebrow">' + esc(slide.eyebrow) + '</p>' : "";
+      var lead = slide.lead ? '<p class="take"><strong>' + esc(slide.lead) + '</strong></p>' : "";
+      var stepsTitle = slide.stepsTitle ? '<p class="eyebrow" style="margin-top:2vh">' + esc(slide.stepsTitle) + '</p>' : "";
+      var closing = slide.closing ? '<p class="closing-line">' + esc(slide.closing) + '</p>' : "";
+      return '<div class="slide-inner">' + eye + '<h2>' + esc(slide.title) + '</h2>' + lead + stepsTitle + '<ol class="steps">' + steps + '</ol>' + closing + '</div>';
+    }
+    if (slide.kind === "chart") {
+      var points = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
+      return '<div class="slide-inner chart-slide"><div><h2>' + titleHtml(slide) + '</h2><ul class="bullets">' + points + '</ul>' + foot(slide) + '</div><figure><img src="' + esc(slide.image) + '" alt="' + esc(slide.alt) + '"></figure></div>';
+    }
+    if (slide.kind === "video") {
+      var lines = slide.lines.map(function (item) { return '<p class="story-line">' + esc(item) + '</p>'; }).join("");
+      return '<div class="slide-inner video-slide"><div class="video-copy"><h2>' + esc(slide.title) + '</h2>' + lines + foot(slide) + '</div><video src="' + esc(slide.src) + '" autoplay muted loop playsinline></video></div>';
+    }
+    if (slide.kind === "timeline") {
+      var days = slide.days.map(function (day) {
+        var marks = (day.items || []).map(function (item) {
+          var tag = item.tag ? '<span class="tl-tag">' + esc(item.tag) + '</span>' : "";
+          return '<p class="tl-item v-' + esc(item.vendor) + '"><strong>' + esc(item.name) + '</strong>' + tag + '</p>';
+        }).join("");
+        return '<div class="tl-day' + (marks ? "" : " is-empty") + '"><p class="tl-when">' + esc(day.label) + '</p>' + marks + '</div>';
+      }).join("");
+      var more = (slide.bullets || []).map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
+      var moreHtml = more ? '<ul class="bullets tl-notes">' + more + '</ul>' : "";
+      return '<div class="slide-inner"><h2>' + esc(slide.title) + '</h2><ul class="tl-legend"><li class="v-anthropic">Anthropic</li><li class="v-google">Google</li><li class="v-openai">OpenAI</li></ul><div class="tl">' + days + '</div><p class="story-line">' + esc(slide.under) + '</p>' + moreHtml + foot(slide) + '</div>';
+    }
+    if (slide.kind === "table") {
+      var head = slide.columns.map(function (col) { return "<th>" + esc(col) + "</th>"; }).join("");
+      var rows = slide.rows.map(function (row) {
+        var cells = row.cells.map(function (cell) { return "<td>" + esc(cell) + "</td>"; }).join("");
+        var here = row.here
+          ? '<td class="here here-yes">Ja, nå</td>'
+          : '<td class="here here-no">Ikke ennå</td>';
+        return "<tr>" + cells + here + "</tr>";
+      }).join("");
+      var line = slide.line ? '<p class="story-line">' + esc(slide.line) + '</p>' : "";
+      return '<div class="slide-inner table-slide"><h2>' + esc(slide.title) + '</h2><table class="agent-table"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table>' + line + foot(slide) + '</div>';
     }
     var items = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
-    return '<div class="slide-inner"><p class="eyebrow">' + esc(slide.eyebrow) + '</p><h2>' + esc(slide.title) + '</h2><ul class="bullets">' + items + '</ul><p class="take"><strong>Hva betyr det for deg</strong> ' + esc(slide.take) + '</p><p class="sources">' + esc(slide.sources) + '</p></div>';
+    var opener = slide.opener ? " opener" : "";
+    return '<div class="slide-inner' + opener + '"><h2>' + titleHtml(slide) + '</h2><ul class="bullets">' + items + '</ul>' + foot(slide) + '</div>';
   }
 
   SLIDES.forEach(function (slide) {
@@ -364,14 +440,27 @@
     }
   }
 
+  var leaveTimer = 0;
+
   function show(n) {
-    index = Math.max(0, Math.min(SLIDES.length - 1, n));
+    var next = Math.max(0, Math.min(SLIDES.length - 1, n));
+    var prev = index;
+    var prevEl = deck.children[prev];
+    var wasOn = !!(prevEl && prevEl.classList.contains("is-on") && prev !== next);
+    index = next;
     var current = SLIDES[index];
     document.body.classList.toggle("is-ambient", current.kind === "panel");
-    document.body.classList.toggle("has-corner", current.kind !== "title" && current.kind !== "panel");
+    document.body.classList.toggle("has-corner", current.kind !== "panel");
     Array.prototype.forEach.call(deck.children, function (el, i) {
-      el.classList.toggle("is-on", i === index);
+      el.classList.toggle("is-leaving", wasOn && !REDUCED && i === prev);
+      el.classList.toggle("is-on", i === next);
     });
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(function () {
+      Array.prototype.forEach.call(deck.querySelectorAll(".slide.is-leaving"), function (el) {
+        el.classList.remove("is-leaving");
+      });
+    }, REDUCED ? 0 : 560);
     counter.textContent = String(index + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
     if (started) history.replaceState(null, "", "#" + String(index + 1));
     paintQr();
@@ -381,6 +470,13 @@
     if (hint) hint.textContent = statusText(poll.getState());
     syncActive(current);
     fit(deck.children[index]);
+    Array.prototype.forEach.call(deck.querySelectorAll("video"), function (v) { v.pause(); });
+    var liveVideo = deck.children[index].querySelector("video");
+    if (liveVideo) {
+      liveVideo.muted = true;
+      var playPromise = liveVideo.play();
+      if (playPromise && playPromise.catch) playPromise.catch(function () {});
+    }
     skySet(current.kind === "panel" || !started);
     if (!notesEl.hidden) fillNotes();
     Array.prototype.forEach.call(overviewEl.querySelectorAll("button"), function (btn) {
