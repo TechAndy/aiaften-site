@@ -104,23 +104,78 @@
     {
       id: "carbon-fable",
       kind: "story",
-      title: "Carbon mot Fable: halv pris, ikke halv regning",
+      title: "Tokenpris er ikke regningen",
       bullets: [
-        "Fable 5.2 er smartest: 65 mot 60 i uavhengig test.",
-        "Carbon koster halvparten per token (4/20 mot 8/40 dollar), men bruker flere tokens. Per oppgave: 7,76 mot 9,08 dollar.",
-        "Fable vinner på koding og kunnskap. Carbon vinner på automatisering og forstår også tale og video.",
-        "Fable er raskere: 108 mot 58 tokens i sekundet, og 15 mot 36 minutter per testoppgave.",
-        "Google doblet Carbon-prisen da introprisen gikk ut: fra 2/10 til 4/20 dollar."
+        "Fable 5.2 er smartest: 65 mot 62 for GPT-6.2 Astra og 60 for Gemini 4 Carbon.",
+        "Fable og Astra har samme tokenpris (8 / 40 dollar), men Astra bruker 5,5 ganger færre tokens og koster 2,07 mot 9,08 dollar per oppgave.",
+        "Carbon har halv tokenpris, men er bare 15 % billigere enn Fable per oppgave, fordi den bruker flest tokens.",
+        "Astra skriver tregest, men blir ferdig først: 7,7 minutter mot 15,2 for Fable og 35,5 for Carbon."
       ],
-      sources: "Kilde: artificialanalysis.ai · blog.google · ai.google.dev · anthropic.com",
+      sources: "Kilde: artificialanalysis.ai (nivå high for alle tre i kostnad, tokens, fart og tid)",
       viz: {
-        kind: "bars",
-        groups: [
-          { title: "Test", rows: [{ name: "Fable", value: 65, label: "65" }, { name: "Carbon", value: 60, label: "60" }] },
-          { title: "Dollar per oppgave", rows: [{ name: "Fable", value: 9.08, label: "9,08" }, { name: "Carbon", value: 7.76, label: "7,76" }] }
+        kind: "aa",
+        legend: true,
+        source: "Kilde: artificialanalysis.ai, hentet 2.12",
+        blocks: [
+          {
+            type: "trios",
+            title: "Intelligens, høyeste nivå",
+            caption: "Høyeste nivå hver modell er testet på. Carbon bare til high.",
+            rows: [
+              { metric: "Indeks", items: [
+                { name: "Fable", value: 65, label: "65", tone: "anthropic" },
+                { name: "Astra", value: 62, label: "62", tone: "openai" },
+                { name: "Carbon", value: 60, label: "60", tone: "google" }
+              ] }
+            ]
+          },
+          {
+            type: "trios",
+            title: "Samme innstilling (high)",
+            rows: [
+              { metric: "Indeks", items: [
+                { name: "Fable", value: 61.9, label: "61,9", tone: "anthropic" },
+                { name: "Astra", value: 60.3, label: "60,3", tone: "openai" },
+                { name: "Carbon", value: 60.1, label: "60,1", tone: "google" }
+              ] },
+              { metric: "Kostnad $", items: [
+                { name: "Fable", value: 9.08, label: "9,08", tone: "anthropic" },
+                { name: "Astra", value: 2.07, label: "2,07", tone: "openai" },
+                { name: "Carbon", value: 7.76, label: "7,76", tone: "google" }
+              ] },
+              { metric: "Tokens", items: [
+                { name: "Fable", value: 97841, label: "97 841", tone: "anthropic" },
+                { name: "Astra", value: 17828, label: "17 828", tone: "openai" },
+                { name: "Carbon", value: 122768, label: "122 768", tone: "google" }
+              ] },
+              { metric: "Fart /s", items: [
+                { name: "Fable", value: 107.6, label: "107,6", tone: "anthropic" },
+                { name: "Astra", value: 38.6, label: "38,6", tone: "openai" },
+                { name: "Carbon", value: 57.6, label: "57,6", tone: "google" }
+              ] },
+              { metric: "Tid, min", items: [
+                { name: "Fable", value: 15.2, label: "15,2", tone: "anthropic" },
+                { name: "Astra", value: 7.7, label: "7,7", tone: "openai" },
+                { name: "Carbon", value: 35.5, label: "35,5", tone: "google" }
+              ] }
+            ]
+          },
+          {
+            type: "trios",
+            title: "Intelligens per dollar",
+            caption: "Poeng per dollar, regnet ut fra AA. Samme farge, bare verdier.",
+            neutral: true,
+            rows: [
+              { metric: "High", items: [
+                { name: "Fable", value: 6.8, label: "6,8" },
+                { name: "Astra", value: 29.1, label: "29,1" },
+                { name: "Carbon", value: 7.7, label: "7,7" }
+              ] }
+            ]
+          }
         ]
       },
-      notes: "Fart og tid er målinger som varierer fra dag til dag. Fable og Carbon er begge målt på high. Tallene er hentet 2. desember. Prisdoblingen fra 2/10 til 4/20 er Googles egen endring da introprisen gikk ut. Søylene er testen 65 mot 60 og prisen per oppgave 9,08 mot 7,76 dollar, de samme tallene som i punktene."
+      notes: "Hentet 2.12. Graf 1 er høyeste nivå: Fable max 64,8 (vist 65) og Astra max 62,2 (vist 62) fra https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-astra. Carbon high 60,1 (vist 60), Carbons høyeste nivå, fra https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon. Graf 2 er high for alle tre: indeks 61,9 / 60,3 / 60,1, kostnad 9,08 / 2,07 / 7,76 dollar, tokens 97 841 / 17 828 / 122 768, fart 107,6 / 38,6 / 57,6, tid 15,2 / 7,7 / 35,5 minutter. Intelligens per dollar er indeks på high delt på kostnad på high: 61,9/9,08 = 6,8, 60,3/2,07 = 29,1, 60,1/7,76 = 7,7. Samme farge, ingen vinner. Fart og tid er snitt siste 5 dager. Fable er kjørt med Anthropics default fallback. Kostnad er listepris med AAs caching, ikke en faktura."
     },
     {
       id: "video",
@@ -153,52 +208,102 @@
     {
       id: "opus-hydrogen",
       kind: "story",
-      title: "Opus mot Hydrogen: toppklasse mot hverdagsmodell",
+      title: "Opus, Neon og Sol: smartest, best balanse, billigst",
       bullets: [
-        "Opus 5.5 er smartest: 59 mot 54, best på koding og lange oppgaver.",
-        "Hydrogen på høyeste nivå slår Opus på vanlig nivå (54 mot 52), og koster mindre per oppgave (3,16 mot 3,46 dollar).",
-        "Rettferdige par: Opus mot Carbon er dødt løp (59 mot 60, samme pris). Sonnet 5.5 mot Hydrogen er nesten likt (55 mot 54), men Hydrogen koster en tredjedel per oppgave.",
-        "Hydrogen skriver rundt 50 % raskere: 162 mot 115 tokens i sekundet. Den tar også inn tale og video, Opus bare tekst og bilde.",
-        "Google: Hydrogen finner på fem ganger sjeldnere enn forgjengeren."
+        "På beste nivå er Gemini 4 Neon smartest: 62 mot 59 for Claude Opus 5.5 og 57 for GPT-6.2 Sol.",
+        "På samme innstilling (high) scorer Neon 60 til 3,74 dollar per oppgave. Opus scorer 52 til nesten samme pris.",
+        "GPT-6.2 Sol koster 0,56 dollar per oppgave, en sjettedel av Opus, og scorer likevel høyere enn Opus på high.",
+        "Opus skriver raskest (104 tokens/s), men Sol blir ferdig først fordi den bruker tre ganger færre tokens."
       ],
-      sources: "Kilde: artificialanalysis.ai · blog.google",
+      sources: "Kilde: artificialanalysis.ai (nivå high for alle tre i kostnad, tokens, fart og tid)",
       viz: {
-        kind: "bars",
-        groups: [
-          { title: "Test", rows: [{ name: "Opus", value: 59, label: "59" }, { name: "Hydrogen", value: 54, label: "54" }] },
-          { title: "Dollar per oppgave", rows: [{ name: "Hydrogen høy", value: 3.16, label: "3,16" }, { name: "Opus vanlig", value: 3.46, label: "3,46" }] }
+        kind: "aa",
+        legend: true,
+        source: "Kilde: artificialanalysis.ai, hentet 2.12",
+        blocks: [
+          {
+            type: "trios",
+            title: "Intelligens, høyeste nivå",
+            rows: [
+              { metric: "Indeks", items: [
+                { name: "Neon", value: 62, label: "62", tone: "google" },
+                { name: "Opus", value: 59, label: "59", tone: "anthropic" },
+                { name: "Sol", value: 57, label: "57", tone: "openai" }
+              ] }
+            ]
+          },
+          {
+            type: "trios",
+            title: "Samme innstilling (high)",
+            rows: [
+              { metric: "Indeks", items: [
+                { name: "Opus", value: 51.8, label: "51,8", tone: "anthropic" },
+                { name: "Neon", value: 59.8, label: "59,8", tone: "google" },
+                { name: "Sol", value: 54.8, label: "54,8", tone: "openai" }
+              ] },
+              { metric: "Kostnad $", items: [
+                { name: "Opus", value: 3.46, label: "3,46", tone: "anthropic" },
+                { name: "Neon", value: 3.74, label: "3,74", tone: "google" },
+                { name: "Sol", value: 0.56, label: "0,56", tone: "openai" }
+              ] },
+              { metric: "Tokens", items: [
+                { name: "Opus", value: 60071, label: "60 071", tone: "anthropic" },
+                { name: "Neon", value: 90188, label: "90 188", tone: "google" },
+                { name: "Sol", value: 20160, label: "20 160", tone: "openai" }
+              ] },
+              { metric: "Fart /s", items: [
+                { name: "Opus", value: 103.9, label: "103,9", tone: "anthropic" },
+                { name: "Neon", value: 95.2, label: "95,2", tone: "google" },
+                { name: "Sol", value: 59.4, label: "59,4", tone: "openai" }
+              ] },
+              { metric: "Tid, min", items: [
+                { name: "Opus", value: 9.6, label: "9,6", tone: "anthropic" },
+                { name: "Neon", value: 15.8, label: "15,8", tone: "google" },
+                { name: "Sol", value: 5.7, label: "5,7", tone: "openai" }
+              ] }
+            ]
+          },
+          {
+            type: "trios",
+            title: "Intelligens per dollar",
+            caption: "Poeng per dollar, regnet ut fra AA. Samme farge, bare verdier.",
+            neutral: true,
+            rows: [
+              { metric: "High", items: [
+                { name: "Opus", value: 15.0, label: "15,0" },
+                { name: "Neon", value: 16.0, label: "16,0" },
+                { name: "Sol", value: 97.9, label: "97,9" }
+              ] }
+            ]
+          }
         ]
       },
-      notes: "Fart og tid varierer fra dag til dag. Hydrogen er målt på xhigh, Opus på max. «Fem ganger sjeldnere» er Googles eget internt målte tall, mot Gemini 3.8 Flash. Testsøylene er 59 mot 54. Prissøylene er en annen sammenligning: Hydrogen på høyeste nivå 3,16 dollar mot Opus på vanlig nivå 3,46 dollar."
+      notes: "Hentet 2.12 kl. 22:15. Neon xhigh 61,6 (vist 62) og Opus max 59,1 (vist 59) fra https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-neon. Sol max 57,3 (vist 57) fra https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-gpt-6-2-sol. Graf 2 er high for alle: indeks 51,8 / 59,8 / 54,8, kostnad 3,46 / 3,74 / 0,56 dollar, tokens 60 071 / 90 188 / 20 160, fart 103,9 / 95,2 / 59,4, tid 9,6 / 15,8 / 5,7 minutter. Punktet sier 60 for Neon på high, det er 59,8 avrundet, og 52 for Opus, det er 51,8 avrundet, og 104 tokens/s er 103,9. Intelligens per dollar er indeks på high delt på kostnad på high: 51,8/3,46 = 15,0, 59,8/3,74 = 16,0, 54,8/0,56 = 97,9. Samme farge, ingen vinner. Fart og tid er snitt siste 5 dager. Opus er kjørt med Anthropics default fallback. Kostnad er listepris med AAs caching, ikke en faktura."
     },
     {
       id: "oppgave",
       kind: "story",
       title: "Hva koster én oppgave?",
       bullets: [
-        "Oppgave: les 35–40 sider og skriv et sammendrag.",
-        "Toppmodell ca. 60 cent. Mellomklasse ca. 15 cent. Minste modell under 1 cent.",
-        "Nesten 100 ganger forskjell for samme jobb.",
+        "Artificial Analysis kjører de samme testoppgavene på alle modeller: koding, analyse, kunnskapsarbeid.",
+        "Toppmodellen Claude Fable 5.2: 26,54 dollar per oppgave. Mellomklassen Sonnet 5.5: 10,02 dollar. Minste Haiku 5.5: 0,41 dollar.",
+        "Rundt 65 ganger forskjell, men toppmodellen scorer også 65 mot 37.",
         "Tenking koster: modellenes «tenketokens» faktureres som output, den dyreste delen.",
         "Prisfallet er størst nederst: Claude Haiku 5.5 koster en tidel av forgjengeren."
       ],
-      sources: "Kilde: regnet ut fra offisielle listepriser · ai.google.dev · platform.claude.com",
+      sources: "Kilde: artificialanalysis.ai · ai.google.dev · platform.claude.com",
       viz: {
-        kind: "bars",
-        note: "Logaritmisk skala. Korteste søyle er tegnet ved 1 cent, taket for «under 1 cent».",
-        groups: [
-          {
-            title: "Cent per oppgave",
-            log: true,
-            rows: [
-              { name: "Topp", value: 60, label: "60" },
-              { name: "Mellom", value: 15, label: "15" },
-              { name: "Minste", value: 1, label: "< 1" }
-            ]
-          }
+        kind: "hlog",
+        title: "Samme testoppgaver, tre klasser",
+        note: "Logaritmisk skala. Dollar per oppgave, indeks ved siden av.",
+        source: "Kilde: artificialanalysis.ai, hentet 2.12",
+        rows: [
+          { name: "Fable 5.2", value: 26.54, label: "26,54 $", score: "65" },
+          { name: "Sonnet 5.5", value: 10.02, label: "10,02 $", score: "55" },
+          { name: "Haiku 5.5", value: 0.41, label: "0,41 $", score: "37", win: true }
         ]
       },
-      notes: "Kostnadstallene er listepris uten caching og uten tenketokens. Reell pris kan bli høyere. Haiku 5.5 er 0,10/0,50 dollar mot 1/5 for forgjengeren, hentet 2. desember. Søylene er 60 cent, 15 cent og under 1 cent. Skalaen er logaritmisk. Den korteste søylen er tegnet ved 1 cent, som er taket i «under 1 cent», ikke en målt pris."
+      notes: "Hentet 2.12. Fable 26,54 dollar og indeks 64,8 (vist 65) fra https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon. Sonnet 10,02 dollar og indeks 54,7 (vist 55), Haiku 0,41 dollar og indeks 36,5 (vist 37), fra https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-sonnet-5-5. Alle på max. AA-oppgavene er tunge agentoppgaver, så beløpene er høyere enn for en vanlig e-post eller et sammendrag. Si det muntlig. Kostnad er listepris med AAs caching, ikke en faktura. Fart og tid er snitt siste 5 dager. Kjørt med Anthropics default fallback."
     },
     {
       id: "norge",
@@ -220,7 +325,7 @@
       columns: ["Agent", "Fra", "Hva den gjør", "I Norge"],
       rows: [
         { cells: ["Dots", "OpenAI (ChatGPT Plus)", "Følger med på e-post, regninger og avtaler, spør før den handler"], here: true },
-        { cells: ["Grok Bot", "xAI", "AI-kolleger med egen datamaskin i skyen som logger inn i verktøyene dine. Cursor velger modellen for hver jobb"], here: true },
+        { cells: ["Grok Bot", "SpaceXAI", "AI-kolleger med egen datamaskin i skyen som logger inn i verktøyene dine. Cursor velger modellen for hver jobb"], here: true },
         { cells: ["Tasks i Gemini", "Google", "Bytt fra Chat til Task, så gjør Gemini jobben i bakgrunnen. I USA ringer den også bedrifter og betaler"], here: false },
         { cells: ["Claude Duet", "Anthropic", "Egen app der Claude jobber i appene dine og spør før den sender, betaler eller sletter"], here: false },
         { cells: ["Muse", "Meta", "Personlig agent i egen app og WhatsApp. Booker, fyller ut skjemaer, forhandler"], here: false }
@@ -304,7 +409,7 @@
       var bh = heightOf(row.value);
       var x = x0 + i * (barW + gap);
       var y = base - bh;
-      var fill = i % 2 === 0 ? "#e4d2a8" : "#b08d57";
+      var fill = row.win ? "#c6a15a" : "#f4efe6";
       return '<g>' +
         '<rect class="bar-grow" style="animation-delay:' + (0.08 + i * 0.1) + 's" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="6" fill="' + fill + '"></rect>' +
         '<text class="bar-value" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle">' + esc(row.label) + '</text>' +
@@ -349,16 +454,110 @@
       labels + '</svg>';
   }
 
+  var GOLD = "#c6a15a";
+  var CREAM = "#f4efe6";
+
+  function pairBoard(board) {
+    var rows = board.rows;
+    var w = 700;
+    var rowH = 58;
+    var h = rows.length * rowH + 4;
+    var nameW = 200;
+    var barMax = 320;
+    var body = rows.map(function (row, i) {
+      var max = Math.max(row.a.value, row.b.value);
+      var aWin = row.better === "low" ? row.a.value <= row.b.value : row.a.value >= row.b.value;
+      var y = i * rowH + 16;
+      function bar(item, win, yBar, delay) {
+        var bw = Math.max(8, barMax * (item.value / max));
+        var fill = win ? GOLD : CREAM;
+        return '<text class="pair-name" x="108" y="' + (yBar + 13) + '">' + esc(item.name) + '</text>' +
+          '<rect class="bar-grow-x" style="animation-delay:' + delay + 's" x="' + nameW + '" y="' + yBar + '" width="' + bw.toFixed(1) + '" height="16" rx="4" fill="' + fill + '"></rect>' +
+          '<text class="pair-value" x="' + (nameW + bw + 8).toFixed(1) + '" y="' + (yBar + 13) + '">' + esc(item.label) + '</text>';
+      }
+      return '<text class="pair-metric" x="0" y="' + y + '">' + esc(row.metric) + '</text>' +
+        bar(row.a, aWin, y + 6, 0.08 + i * 0.08) +
+        bar(row.b, !aWin, y + 28, 0.12 + i * 0.08);
+    }).join("");
+    return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(board.title) + '">' + body + '</svg>';
+  }
+
+  function hlogChart(viz) {
+    var rows = viz.rows;
+    var w = 680;
+    var rowH = 64;
+    var h = rows.length * rowH + 8;
+    var nameW = 150;
+    var barMax = 340;
+    var floor = 0.2;
+    var ceil = 40;
+    var span = Math.log(ceil) - Math.log(floor);
+    var body = rows.map(function (row, i) {
+      var t = (Math.log(row.value) - Math.log(floor)) / span;
+      var bw = Math.max(10, barMax * t);
+      var y = i * rowH + 18;
+      var fill = row.win ? GOLD : CREAM;
+      return '<text class="pair-name" x="0" y="' + (y + 16) + '">' + esc(row.name) + '</text>' +
+        '<rect class="bar-grow-x" style="animation-delay:' + (0.08 + i * 0.1) + 's" x="' + nameW + '" y="' + y + '" width="' + bw.toFixed(1) + '" height="22" rx="5" fill="' + fill + '"></rect>' +
+        '<text class="pair-value" x="' + (nameW + bw + 8).toFixed(1) + '" y="' + (y + 16) + '">' + esc(row.label) + ' · ' + esc(row.score) + '</text>';
+    }).join("");
+    return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' + body + '</svg>';
+  }
+
+  var VENDOR = { anthropic: "#c6a15a", google: "#7eb6d6", openai: "#f4efe6", neutral: "#e4d2a8" };
+
+  function trioBoard(board) {
+    var rows = board.rows;
+    var w = 640;
+    var rowH = 44;
+    var h = rows.length * rowH + 6;
+    var metricW = 108;
+    var slot = (w - metricW) / 3;
+    var body = rows.map(function (row, i) {
+      var max = Math.max.apply(null, row.items.map(function (item) { return item.value; }));
+      var y = i * rowH + 18;
+      var bars = row.items.map(function (item, j) {
+        var x = metricW + j * slot;
+        var inner = slot - 14;
+        var bw = Math.max(8, inner * (item.value / max));
+        var fill = board.neutral ? VENDOR.neutral : VENDOR[item.tone];
+        return '<text class="pair-name" x="' + (x + 2).toFixed(1) + '" y="' + y + '">' + esc(item.name) + '</text>' +
+          '<text class="pair-value" x="' + (x + inner).toFixed(1) + '" y="' + y + '" text-anchor="end">' + esc(item.label) + '</text>' +
+          '<rect class="bar-grow-x" style="animation-delay:' + (0.05 + (i * 3 + j) * 0.035) + 's" x="' + (x + 2).toFixed(1) + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="14" rx="3" fill="' + fill + '"></rect>';
+      }).join("");
+      var metric = row.metric ? '<text class="pair-metric" x="0" y="' + (y + 12) + '">' + esc(row.metric) + '</text>' : "";
+      return metric + bars;
+    }).join("");
+    return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(board.title) + '">' + body + '</svg>';
+  }
+
   function renderViz(viz) {
     if (!viz) return "";
     if (viz.kind === "line") {
       return '<div class="mini-charts"><p class="chart-kicker">' + esc(viz.title) + '</p>' + lineChart(viz) + '</div>';
     }
+    if (viz.kind === "aa") {
+      var blocks = viz.blocks.map(function (block) {
+        var caption = block.caption ? '<p class="chart-note">' + esc(block.caption) + '</p>' : "";
+        var graphic = block.type === "trios" ? trioBoard(block) : (block.type === "pairs" ? pairBoard(block) : barGroup(block));
+        return '<div class="mini-group"><p class="chart-kicker">' + esc(block.title) + '</p>' + graphic + caption + '</div>';
+      }).join("");
+      var source = viz.source ? '<p class="chart-note">' + esc(viz.source) + '</p>' : "";
+      var legend = viz.legend
+        ? '<ul class="tl-legend chart-legend"><li class="v-anthropic">Anthropic</li><li class="v-google">Google</li><li class="v-openai">OpenAI</li></ul>'
+        : "";
+      return '<div class="mini-charts">' + legend + blocks + source + '</div>';
+    }
+    if (viz.kind === "hlog") {
+      var note = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
+      var sourceLine = viz.source ? '<p class="chart-note">' + esc(viz.source) + '</p>' : "";
+      return '<div class="mini-charts"><p class="chart-kicker">' + esc(viz.title) + '</p>' + hlogChart(viz) + note + sourceLine + '</div>';
+    }
     var groups = viz.groups.map(function (group) {
       return '<div class="mini-group"><p class="chart-kicker">' + esc(group.title) + '</p>' + barGroup(group) + '</div>';
     }).join("");
-    var note = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
-    return '<div class="mini-charts">' + groups + note + '</div>';
+    var extra = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
+    return '<div class="mini-charts">' + groups + extra + '</div>';
   }
 
   function slideHtml(slide) {
@@ -417,11 +616,11 @@
     }
     if (slide.kind === "chart") {
       var points = slide.bullets.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
-      return '<div class="slide-inner chart-slide"><div><h2>' + titleHtml(slide) + '</h2><ul class="bullets">' + points + '</ul>' + foot(slide) + '</div><figure><img src="' + esc(slide.image) + '" alt="' + esc(slide.alt) + '"></figure></div>';
+      return '<div class="slide-inner chart-slide"><h2>' + titleHtml(slide) + '</h2><div><ul class="bullets">' + points + '</ul>' + foot(slide) + '</div><figure><img src="' + esc(slide.image) + '" alt="' + esc(slide.alt) + '"></figure></div>';
     }
     if (slide.kind === "video") {
       var lines = slide.lines.map(function (item) { return '<p class="story-line">' + esc(item) + '</p>'; }).join("");
-      return '<div class="slide-inner video-slide"><div class="video-copy"><h2>' + esc(slide.title) + '</h2>' + lines + foot(slide) + '</div><video src="' + esc(slide.src) + '" autoplay muted loop playsinline></video></div>';
+      return '<div class="slide-inner video-slide"><h2>' + esc(slide.title) + '</h2><div class="video-copy">' + lines + foot(slide) + '</div><video src="' + esc(slide.src) + '" autoplay muted loop playsinline></video></div>';
     }
     if (slide.kind === "timeline") {
       var days = slide.days.map(function (day) {
