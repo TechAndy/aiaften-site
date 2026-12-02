@@ -107,20 +107,38 @@
       title: "Carbon mot Fable: halv pris, ikke halv regning",
       bullets: [
         "Fable 5.2 er smartest: 65 mot 60 i uavhengig test.",
-        "Carbon koster halvparten per token (4/20 mot 8/40 dollar), men bruker flere tokens. Per oppgave: 7,76 mot 9,08 dollar.",
+        "Carbon koster halvparten per token (4/20 mot 8/40 dollar), men bruker flere tokens. Per oppgave: 7,76 mot 9,08 dollar (begge på high).",
         "Fable vinner på koding og kunnskap. Carbon vinner på automatisering og forstår også tale og video.",
         "Fable er raskere: 108 mot 58 tokens i sekundet, og 15 mot 36 minutter per testoppgave.",
         "Google doblet Carbon-prisen da introprisen gikk ut: fra 2/10 til 4/20 dollar."
       ],
       sources: "Kilde: artificialanalysis.ai · blog.google · ai.google.dev · anthropic.com",
       viz: {
-        kind: "bars",
-        groups: [
-          { title: "Test", rows: [{ name: "Fable", value: 65, label: "65" }, { name: "Carbon", value: 60, label: "60" }] },
-          { title: "Dollar per oppgave", rows: [{ name: "Fable", value: 9.08, label: "9,08" }, { name: "Carbon", value: 7.76, label: "7,76" }] }
+        kind: "aa",
+        source: "Kilde: artificialanalysis.ai, hentet 2.12",
+        blocks: [
+          {
+            type: "cols",
+            title: "Intelligens",
+            caption: "Høyeste nivå hver modell er testet på",
+            rows: [
+              { name: "Fable max", value: 65, label: "65", win: true },
+              { name: "Carbon high", value: 60, label: "60" }
+            ]
+          },
+          {
+            type: "pairs",
+            title: "Samme innstilling (high)",
+            rows: [
+              { metric: "Kostnad $", better: "low", a: { name: "Fable", value: 9.08, label: "9,08" }, b: { name: "Carbon", value: 7.76, label: "7,76" } },
+              { metric: "Tokens", better: "low", a: { name: "Fable", value: 97841, label: "97 841" }, b: { name: "Carbon", value: 122768, label: "122 768" } },
+              { metric: "Fart /s", better: "high", a: { name: "Fable", value: 107.6, label: "107,6" }, b: { name: "Carbon", value: 57.6, label: "57,6" } },
+              { metric: "Tid, min", better: "low", a: { name: "Fable", value: 15.2, label: "15,2" }, b: { name: "Carbon", value: 35.5, label: "35,5" } }
+            ]
+          }
         ]
       },
-      notes: "Fart og tid er målinger som varierer fra dag til dag. Fable og Carbon er begge målt på high. Tallene er hentet 2. desember. Prisdoblingen fra 2/10 til 4/20 er Googles egen endring da introprisen gikk ut. Søylene er testen 65 mot 60 og prisen per oppgave 9,08 mot 7,76 dollar, de samme tallene som i punktene."
+      notes: "Hentet 2.12 fra Artificial Analysis, de innebygde JSON-dataene: https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon. Indeks 65 er Fable på max (64,8), 60 er Carbon på high (60,1). 9,08 og 7,76 dollar er begge på high. Fable på high scorer 61,9, ikke på grafen. Fart 107,6 mot 57,6, på skjerm avrundet til 108 mot 58. Tid 15,2 mot 35,5 minutter. AA oppdaterer fart og tid løpende, snitt siste 5 dager. Kjørt med Anthropics default fallback. Kostnad er listepris med AAs caching, ikke en faktura."
     },
     {
       id: "video",
@@ -163,42 +181,55 @@
       ],
       sources: "Kilde: artificialanalysis.ai · blog.google",
       viz: {
-        kind: "bars",
-        groups: [
-          { title: "Test", rows: [{ name: "Opus", value: 59, label: "59" }, { name: "Hydrogen", value: 54, label: "54" }] },
-          { title: "Dollar per oppgave", rows: [{ name: "Hydrogen høy", value: 3.16, label: "3,16" }, { name: "Opus vanlig", value: 3.46, label: "3,46" }] }
+        kind: "aa",
+        source: "Kilde: artificialanalysis.ai, hentet 2.12",
+        blocks: [
+          {
+            type: "pairs",
+            title: "Beste nivå",
+            rows: [
+              { metric: "Indeks", better: "high", a: { name: "Opus", value: 59, label: "59" }, b: { name: "Hydrogen", value: 54, label: "54" } },
+              { metric: "Kostnad $", better: "low", a: { name: "Opus", value: 10.04, label: "10,04" }, b: { name: "Hydrogen", value: 3.16, label: "3,16" } },
+              { metric: "Fart /s", better: "high", a: { name: "Opus", value: 114.6, label: "114,6" }, b: { name: "Hydrogen", value: 159, label: "159" } },
+              { metric: "Tid, min", better: "low", a: { name: "Opus", value: 25.2, label: "25,2" }, b: { name: "Hydrogen", value: 16.2, label: "16,2" } }
+            ]
+          },
+          {
+            type: "pairs",
+            title: "Hydrogen fullt mot Opus vanlig",
+            rows: [
+              { metric: "Indeks", better: "high", a: { name: "Opus", value: 52, label: "52" }, b: { name: "Hydrogen", value: 54, label: "54" } },
+              { metric: "Kostnad $", better: "low", a: { name: "Opus", value: 3.46, label: "3,46" }, b: { name: "Hydrogen", value: 3.16, label: "3,16" } }
+            ]
+          }
         ]
       },
-      notes: "Fart og tid varierer fra dag til dag. Hydrogen er målt på xhigh, Opus på max. «Fem ganger sjeldnere» er Googles eget internt målte tall, mot Gemini 3.8 Flash. Testsøylene er 59 mot 54. Prissøylene er en annen sammenligning: Hydrogen på høyeste nivå 3,16 dollar mot Opus på vanlig nivå 3,46 dollar."
+      notes: "Hentet 2.12 fra Artificial Analysis: https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-hydrogen. Beste nivå er Opus max mot Hydrogen xhigh: indeks 59 mot 54 (59,1 og 54,1), kostnad 10,04 mot 3,16 dollar, fart 114,6 mot 159,0, tokens 173 313 mot 154 406, tid 25,2 mot 16,2 minutter. Hydrogen xhigh mot Opus high: indeks 54 mot 52 (54,1 og 51,8), kostnad 3,16 mot 3,46 dollar. Fart og tid er snitt siste 5 dager. Default fallback. Listepris, ikke en faktura. «Fem ganger sjeldnere» er Googles eget tall, mot Gemini 3.8 Flash."
     },
     {
       id: "oppgave",
       kind: "story",
       title: "Hva koster én oppgave?",
       bullets: [
-        "Oppgave: les 35–40 sider og skriv et sammendrag.",
-        "Toppmodell ca. 60 cent. Mellomklasse ca. 15 cent. Minste modell under 1 cent.",
-        "Nesten 100 ganger forskjell for samme jobb.",
+        "Artificial Analysis kjører de samme testoppgavene på alle modeller: koding, analyse, kunnskapsarbeid.",
+        "Toppmodellen Claude Fable 5.2: 26,54 dollar per oppgave. Mellomklassen Sonnet 5.5: 10,02 dollar. Minste Haiku 5.5: 0,41 dollar.",
+        "Rundt 65 ganger forskjell, men toppmodellen scorer også 65 mot 37.",
         "Tenking koster: modellenes «tenketokens» faktureres som output, den dyreste delen.",
         "Prisfallet er størst nederst: Claude Haiku 5.5 koster en tidel av forgjengeren."
       ],
-      sources: "Kilde: regnet ut fra offisielle listepriser · ai.google.dev · platform.claude.com",
+      sources: "Kilde: artificialanalysis.ai · ai.google.dev · platform.claude.com",
       viz: {
-        kind: "bars",
-        note: "Logaritmisk skala. Korteste søyle er tegnet ved 1 cent, taket for «under 1 cent».",
-        groups: [
-          {
-            title: "Cent per oppgave",
-            log: true,
-            rows: [
-              { name: "Topp", value: 60, label: "60" },
-              { name: "Mellom", value: 15, label: "15" },
-              { name: "Minste", value: 1, label: "< 1" }
-            ]
-          }
+        kind: "hlog",
+        title: "Samme testoppgaver, tre klasser",
+        note: "Logaritmisk skala. Dollar per oppgave, indeks ved siden av.",
+        source: "Kilde: artificialanalysis.ai, hentet 2.12",
+        rows: [
+          { name: "Fable 5.2", value: 26.54, label: "26,54 $", score: "65" },
+          { name: "Sonnet 5.5", value: 10.02, label: "10,02 $", score: "55" },
+          { name: "Haiku 5.5", value: 0.41, label: "0,41 $", score: "37", win: true }
         ]
       },
-      notes: "Kostnadstallene er listepris uten caching og uten tenketokens. Reell pris kan bli høyere. Haiku 5.5 er 0,10/0,50 dollar mot 1/5 for forgjengeren, hentet 2. desember. Søylene er 60 cent, 15 cent og under 1 cent. Skalaen er logaritmisk. Den korteste søylen er tegnet ved 1 cent, som er taket i «under 1 cent», ikke en målt pris."
+      notes: "Hentet 2.12. Fable 26,54 dollar og indeks 64,8 (vist 65) fra https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon. Sonnet 10,02 dollar og indeks 54,7 (vist 55), Haiku 0,41 dollar og indeks 36,5 (vist 37), fra https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-sonnet-5-5. Alle på max. AA-oppgavene er tunge agentoppgaver, så beløpene er høyere enn for en vanlig e-post eller et sammendrag. Si det muntlig. Kostnad er listepris med AAs caching, ikke en faktura. Fart og tid er snitt siste 5 dager. Kjørt med Anthropics default fallback."
     },
     {
       id: "norge",
@@ -220,7 +251,7 @@
       columns: ["Agent", "Fra", "Hva den gjør", "I Norge"],
       rows: [
         { cells: ["Dots", "OpenAI (ChatGPT Plus)", "Følger med på e-post, regninger og avtaler, spør før den handler"], here: true },
-        { cells: ["Grok Bot", "xAI", "AI-kolleger med egen datamaskin i skyen som logger inn i verktøyene dine. Cursor velger modellen for hver jobb"], here: true },
+        { cells: ["Grok Bot", "SpaceXAI", "AI-kolleger med egen datamaskin i skyen som logger inn i verktøyene dine. Cursor velger modellen for hver jobb"], here: true },
         { cells: ["Tasks i Gemini", "Google", "Bytt fra Chat til Task, så gjør Gemini jobben i bakgrunnen. I USA ringer den også bedrifter og betaler"], here: false },
         { cells: ["Claude Duet", "Anthropic", "Egen app der Claude jobber i appene dine og spør før den sender, betaler eller sletter"], here: false },
         { cells: ["Muse", "Meta", "Personlig agent i egen app og WhatsApp. Booker, fyller ut skjemaer, forhandler"], here: false }
@@ -304,7 +335,7 @@
       var bh = heightOf(row.value);
       var x = x0 + i * (barW + gap);
       var y = base - bh;
-      var fill = i % 2 === 0 ? "#e4d2a8" : "#b08d57";
+      var fill = row.win ? "#c6a15a" : "#f4efe6";
       return '<g>' +
         '<rect class="bar-grow" style="animation-delay:' + (0.08 + i * 0.1) + 's" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="6" fill="' + fill + '"></rect>' +
         '<text class="bar-value" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle">' + esc(row.label) + '</text>' +
@@ -349,16 +380,80 @@
       labels + '</svg>';
   }
 
+  var GOLD = "#c6a15a";
+  var CREAM = "#f4efe6";
+
+  function pairBoard(board) {
+    var rows = board.rows;
+    var w = 700;
+    var rowH = 58;
+    var h = rows.length * rowH + 4;
+    var nameW = 200;
+    var barMax = 320;
+    var body = rows.map(function (row, i) {
+      var max = Math.max(row.a.value, row.b.value);
+      var aWin = row.better === "low" ? row.a.value <= row.b.value : row.a.value >= row.b.value;
+      var y = i * rowH + 16;
+      function bar(item, win, yBar, delay) {
+        var bw = Math.max(8, barMax * (item.value / max));
+        var fill = win ? GOLD : CREAM;
+        return '<text class="pair-name" x="108" y="' + (yBar + 13) + '">' + esc(item.name) + '</text>' +
+          '<rect class="bar-grow-x" style="animation-delay:' + delay + 's" x="' + nameW + '" y="' + yBar + '" width="' + bw.toFixed(1) + '" height="16" rx="4" fill="' + fill + '"></rect>' +
+          '<text class="pair-value" x="' + (nameW + bw + 8).toFixed(1) + '" y="' + (yBar + 13) + '">' + esc(item.label) + '</text>';
+      }
+      return '<text class="pair-metric" x="0" y="' + y + '">' + esc(row.metric) + '</text>' +
+        bar(row.a, aWin, y + 6, 0.08 + i * 0.08) +
+        bar(row.b, !aWin, y + 28, 0.12 + i * 0.08);
+    }).join("");
+    return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(board.title) + '">' + body + '</svg>';
+  }
+
+  function hlogChart(viz) {
+    var rows = viz.rows;
+    var w = 680;
+    var rowH = 64;
+    var h = rows.length * rowH + 8;
+    var nameW = 150;
+    var barMax = 340;
+    var floor = 0.2;
+    var ceil = 40;
+    var span = Math.log(ceil) - Math.log(floor);
+    var body = rows.map(function (row, i) {
+      var t = (Math.log(row.value) - Math.log(floor)) / span;
+      var bw = Math.max(10, barMax * t);
+      var y = i * rowH + 18;
+      var fill = row.win ? GOLD : CREAM;
+      return '<text class="pair-name" x="0" y="' + (y + 16) + '">' + esc(row.name) + '</text>' +
+        '<rect class="bar-grow-x" style="animation-delay:' + (0.08 + i * 0.1) + 's" x="' + nameW + '" y="' + y + '" width="' + bw.toFixed(1) + '" height="22" rx="5" fill="' + fill + '"></rect>' +
+        '<text class="pair-value" x="' + (nameW + bw + 8).toFixed(1) + '" y="' + (y + 16) + '">' + esc(row.label) + ' · ' + esc(row.score) + '</text>';
+    }).join("");
+    return '<svg class="mini-chart pair-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(viz.title) + '">' + body + '</svg>';
+  }
+
   function renderViz(viz) {
     if (!viz) return "";
     if (viz.kind === "line") {
       return '<div class="mini-charts"><p class="chart-kicker">' + esc(viz.title) + '</p>' + lineChart(viz) + '</div>';
     }
+    if (viz.kind === "aa") {
+      var blocks = viz.blocks.map(function (block) {
+        var caption = block.caption ? '<p class="chart-note">' + esc(block.caption) + '</p>' : "";
+        var graphic = block.type === "pairs" ? pairBoard(block) : barGroup(block);
+        return '<div class="mini-group"><p class="chart-kicker">' + esc(block.title) + '</p>' + graphic + caption + '</div>';
+      }).join("");
+      var source = viz.source ? '<p class="chart-note">' + esc(viz.source) + '</p>' : "";
+      return '<div class="mini-charts">' + blocks + source + '</div>';
+    }
+    if (viz.kind === "hlog") {
+      var note = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
+      var sourceLine = viz.source ? '<p class="chart-note">' + esc(viz.source) + '</p>' : "";
+      return '<div class="mini-charts"><p class="chart-kicker">' + esc(viz.title) + '</p>' + hlogChart(viz) + note + sourceLine + '</div>';
+    }
     var groups = viz.groups.map(function (group) {
       return '<div class="mini-group"><p class="chart-kicker">' + esc(group.title) + '</p>' + barGroup(group) + '</div>';
     }).join("");
-    var note = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
-    return '<div class="mini-charts">' + groups + note + '</div>';
+    var extra = viz.note ? '<p class="chart-note">' + esc(viz.note) + '</p>' : "";
+    return '<div class="mini-charts">' + groups + extra + '</div>';
   }
 
   function slideHtml(slide) {
