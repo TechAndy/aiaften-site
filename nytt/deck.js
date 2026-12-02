@@ -89,7 +89,7 @@
       ],
       under: "Hele måneden: rundt 15 nye modeller fra de tre, når bilde-, tale- og videomodeller regnes med.",
       bullets: [
-        "Gemini Decision 1 skriver ikke tekst. Den svarer på opptil 1\u00A0000 ja/nei-spørsmål om ett dokument i ett kall, på under et kvarter sekund.",
+        "Gemini Decision 1 skriver ikke tekst. Den svarer på opptil 1\u00A0000 ja/nei-spørsmål om ett dokument i ett kall, på et kvart sekund.",
         "Hydrogen gikk rett inn i Google Søk for alle brukere."
       ],
       sources: "Kilde: blog.google · anthropic.com · openai.com",
@@ -412,14 +412,27 @@
     }
   }
 
+  var leaveTimer = 0;
+
   function show(n) {
-    index = Math.max(0, Math.min(SLIDES.length - 1, n));
+    var next = Math.max(0, Math.min(SLIDES.length - 1, n));
+    var prev = index;
+    var prevEl = deck.children[prev];
+    var wasOn = !!(prevEl && prevEl.classList.contains("is-on") && prev !== next);
+    index = next;
     var current = SLIDES[index];
     document.body.classList.toggle("is-ambient", current.kind === "panel");
     document.body.classList.toggle("has-corner", current.kind !== "panel");
     Array.prototype.forEach.call(deck.children, function (el, i) {
-      el.classList.toggle("is-on", i === index);
+      el.classList.toggle("is-leaving", wasOn && !REDUCED && i === prev);
+      el.classList.toggle("is-on", i === next);
     });
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(function () {
+      Array.prototype.forEach.call(deck.querySelectorAll(".slide.is-leaving"), function (el) {
+        el.classList.remove("is-leaving");
+      });
+    }, REDUCED ? 0 : 560);
     counter.textContent = String(index + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
     if (started) history.replaceState(null, "", "#" + String(index + 1));
     paintQr();
