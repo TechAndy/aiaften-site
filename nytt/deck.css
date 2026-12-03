@@ -531,6 +531,11 @@ body.has-corner .slide { padding-top: clamp(76px, 11vh, 120px); }
   line-height: 1.05;
   color: var(--gold-2);
 }
+.slide h2.panel-title {
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
 
 .eyebrow {
   margin: 0 0 0.6rem;
