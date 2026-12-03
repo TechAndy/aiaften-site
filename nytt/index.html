@@ -9,6 +9,13 @@
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="deck.css">
+  <script>
+    (function () {
+      var visning = new URLSearchParams(location.search).get("visning");
+      if (visning === "presentator") document.documentElement.classList.add("is-presenter");
+      if (visning === "lerret") document.documentElement.classList.add("is-lerret");
+    })();
+  </script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -59,9 +66,37 @@
     <div class="notes-actions">
       <button type="button" id="notes-reset">Nullstill stemmer</button>
     </div>
-    <p class="keys">F fullskjerm · H velkomst · N notater · O oversikt · R nullstill · piltaster</p>
+    <p class="keys">F fullskjerm · H velkomst · N notater · O oversikt · P presentatør · R nullstill · piltaster</p>
   </aside>
   <aside class="overview" id="overview" hidden></aside>
+
+  <div id="presenter">
+    <header class="presenter-bar">
+      <span id="presenter-count" class="presenter-count">Velkomst</span>
+      <div class="presenter-meta">
+        <span class="presenter-readout"><span>Klokke</span><strong id="presenter-clock">–</strong></span>
+        <span class="presenter-readout"><span>Tid</span><strong id="presenter-timer">00:00:00</strong></span>
+        <button type="button" id="presenter-timer-reset">Nullstill tid</button>
+      </div>
+    </header>
+    <div class="presenter-grid">
+      <div class="presenter-stage" id="presenter-stage">
+        <div class="presenter-frame">
+          <iframe id="presenter-now" title="Nåværende slide" tabindex="-1"></iframe>
+        </div>
+      </div>
+      <aside class="presenter-side">
+        <p id="presenter-next-cap" class="presenter-label">Neste</p>
+        <div class="presenter-frame presenter-next" id="presenter-next-wrap">
+          <iframe id="presenter-next" title="Neste slide" tabindex="-1"></iframe>
+          <p class="presenter-empty">Ingen neste slide</p>
+        </div>
+        <p class="presenter-label">Notater</p>
+        <div id="presenter-notes" class="presenter-notes"></div>
+      </aside>
+    </div>
+    <p class="presenter-help">Piltaster og mellomrom bytter slide · klikk til høyre for neste, til venstre for forrige · H velkomst · R nullstill stemmer</p>
+  </div>
 
   <script src="../assets/poll-config.js"></script>
   <script src="../assets/questions.js"></script>
