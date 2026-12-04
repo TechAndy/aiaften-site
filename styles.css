@@ -811,10 +811,6 @@ h2 {
   line-height: 1.4;
 }
 
-.post-body > .photo:not(.photo-wide):not(.photo-hero) {
-  width: min(480px, 100%);
-}
-
 .photo-hero {
   margin-top: 1.75rem;
 }
@@ -825,22 +821,50 @@ h2 {
   object-position: center 30%;
 }
 
+.photo-wide {
+  margin: 2rem 0;
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin: 2rem 0;
+}
+
+.photo-row .photo {
+  margin: 0;
+  width: auto;
+}
+
+.photo-row img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.photo-row img[src$="salen-fullt-hus.jpg"] {
+  object-position: center 58%;
+}
+
+.photo-row img[src$="publikum.jpg"] {
+  object-position: center 42%;
+}
+
+.photo-row img[src$="foredrag-2027.jpg"] {
+  object-position: center 72%;
+}
+
+.photo-row img[src$="pizza-og-mingling.jpg"] {
+  object-position: center 78%;
+}
+
 .post-back {
   margin-top: 2.5rem !important;
 }
 
-@media (max-width: 700px) {
-  .photo-hero img {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (min-width: 701px) {
-  .photo-hero,
-  .photo-wide {
-    width: min(960px, calc(100vw - 2rem));
-    margin-left: calc(50% - min(480px, 50vw - 1rem));
-    margin-right: 0;
+@media (max-width: 560px) {
+  .photo-row {
+    gap: 0.4rem;
   }
 }
 
