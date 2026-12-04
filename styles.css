@@ -737,37 +737,40 @@ h2 {
   text-underline-offset: 0.28em;
 }
 
+.post {
+  width: min(760px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
 .post-head {
-  padding: 1.6rem 0 1.6rem;
+  padding: 2.5rem 0 0;
 }
 
 .post-head h1 {
-  max-width: 46rem;
-  font-size: clamp(2.2rem, 7vw, 3.6rem);
-  line-height: 1.05;
+  max-width: none;
+  margin: 0.35rem 0 0;
+  font-size: clamp(2.05rem, 4.6vw, 3.15rem);
+  line-height: 1.08;
 }
 
 .post-head .lead {
-  max-width: 40rem;
+  max-width: none;
+  margin: 1rem 0 0;
 }
 
 .post-body {
   padding-bottom: 3.5rem;
 }
 
-.post-body > * {
-  max-width: 44rem;
-}
-
 .post-body h2 {
-  margin: 2.25rem 0 0;
+  margin: 2.6rem 0 0;
   font-size: clamp(1.6rem, 3.4vw, 2.1rem);
   line-height: 1.1;
 }
 
 .post-body p,
 .post-body ul {
-  margin: 0.85rem 0 0;
+  margin: 1rem 0 0;
 }
 
 .post-body ul {
@@ -775,7 +778,7 @@ h2 {
 }
 
 .post-body li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
 }
 
 .post-body li::marker {
@@ -788,27 +791,57 @@ h2 {
 }
 
 .photo {
-  margin: 2rem 0 0;
+  margin: 2rem auto;
 }
 
 .photo img {
   display: block;
   width: 100%;
-  max-width: 30rem;
+  max-width: none;
   height: auto;
-  border: 1px solid var(--gold);
+  border: 0;
+  border-radius: 12px;
 }
 
-.photo-wide img {
-  max-width: 44rem;
+.photo figcaption {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.post-body > .photo:not(.photo-wide):not(.photo-hero) {
+  width: min(480px, 100%);
 }
 
 .photo-hero {
-  margin-top: 0;
+  margin-top: 1.75rem;
+}
+
+.photo-hero img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 30%;
 }
 
 .post-back {
   margin-top: 2.5rem !important;
+}
+
+@media (max-width: 700px) {
+  .photo-hero img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 701px) {
+  .photo-hero,
+  .photo-wide {
+    width: min(960px, calc(100vw - 2rem));
+    margin-left: calc(50% - min(480px, 50vw - 1rem));
+    margin-right: 0;
+  }
 }
 
 .post-list {
@@ -873,6 +906,6 @@ h2 {
 
 @media (min-width: 880px) {
   .post-head {
-    padding: 3rem 0 2rem;
+    padding-top: 3.25rem;
   }
 }
