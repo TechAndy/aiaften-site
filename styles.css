@@ -170,6 +170,49 @@ a {
   text-underline-offset: 0.28em;
 }
 
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.lang a {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+}
+
+.lang a[aria-current="true"] {
+  color: #fff;
+}
+
+.lang a:hover {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.lang-sep {
+  color: rgba(176, 141, 87, 0.75);
+  font-weight: 400;
+}
+
+.lang-bar {
+  display: none;
+}
+
+.lang-sub {
+  margin-left: auto;
+}
+
+.lang-always {
+  display: inline-flex;
+}
+
 .subnav {
   background: var(--navy);
   border-top: 1px solid rgba(176, 141, 87, 0.4);
@@ -562,6 +605,14 @@ h2 {
 @media (min-width: 880px) {
   .nav {
     display: flex;
+  }
+
+  .lang-bar {
+    display: inline-flex;
+  }
+
+  .lang-sub {
+    display: none;
   }
 
   .subnav {
